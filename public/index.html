@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desa Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pendataan.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">Desa Tengket<small>Kecamatan Arosbaya</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html" class="aktif">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="rekap.html">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+  <div class="versi">Sistem Informasi Tengket</div>
+</aside>
+<main class="utama">
+  <header class="topbar">
+    <form class="cari" id="formCari"><input id="kataCari" type="text" placeholder="Ketik Nama Warga atau NIK di sini untuk mencari data..." aria-label="Cari warga"><button type="submit">Cari Warga</button></form>
+    <div class="profil" id="tanggal"></div>
+  </header>
+  <div id="hasilCari"></div>
+  <section class="pd-hero">
+  <div class="teks">
+    <div class="label">PENDATAAN TAHUNAN</div>
+    <h1>Assalamualaikum, Bapak &amp; Ibu. Mari lengkapi data warga tahun ini.</h1>
+    <p>Catat warga baru, perbarui data, dan pantau desa mana yang sudah selesai didata.</p>
+  </div>
+  <div class="progres">
+    <div class="pd-baris"><b>Kemajuan pendataan</b><b id="persenData">0%</b></div>
+    <div class="pd-bar"><div id="barData" style="width:0%"></div></div>
+    <small id="ketData">Belum ada data</small>
+  </div>
+</section>
+
+<section class="pd-aksi">
+  <div class="pd-kartu">
+    <b>+ Tambah Warga Baru</b>
+    <span>Bayi lahir, warga pindahan, atau warga yang belum tercatat.</span>
+    <a class="pd-tombol" href="tambah-warga.html">Mulai Isi Data</a>
+  </div>
+  <div class="pd-kartu biru">
+    <b>Perbarui Data Warga</b>
+    <span>Cek dan lengkapi data warga yang sudah ada.</span>
+    <a class="pd-tombol" href="#">Buka Pendataan</a>
+  </div>
+  <div class="pd-kartu abu">
+    <b>Catat Pindah / Meninggal</b>
+    <span>Ubah status warga agar jumlah penduduk tetap akurat.</span>
+    <div class="pd-dua">
+      <a class="pd-tombol" href="pindah-keluar.html">Pindah</a>
+      <a class="pd-tombol" href="#" data-aksi="kematian">Meninggal</a>
+    </div>
+  </div>
+  <div class="pd-kartu emas">
+    <b>Rekap &amp; Ekspor Data</b>
+    <span>Unduh rekap seluruh warga ke Excel untuk laporan.</span>
+    <a class="pd-tombol" href="#">Unduh Rekap</a>
+  </div>
+</section>
+
+<section class="pd-angka">
+  <div><small>Total Warga Aktif</small><b>0</b> Orang</div>
+  <div><small>Jumlah Kepala Keluarga</small><b>0</b> KK</div>
+  <div><small>Warga Baru Tahun Ini</small><b>0</b> Orang</div>
+  <div><small>Data Belum Lengkap</small><b>0</b> Orang</div>
+</section>
+
+<section class="pd-bawah">
+  <div class="pd-panel luas">
+    <b>Kemajuan Pendataan per Desa</b>
+    <div>
+      <div class="pd-baris"><span>Balung</span><span>0%</span></div>
+      <div class="pd-mini"><div style="width:0%"></div></div>
+    </div>
+    <div>
+      <div class="pd-baris"><span>Batonaong</span><span>0%</span></div>
+      <div class="pd-mini"><div style="width:0%"></div></div>
+    </div>
+    <!-- salin blok di atas untuk desa lain -->
+  </div>
+  <div class="pd-panel sempit">
+    <b>Perlu Ditindaklanjuti</b>
+    <span>Warga yang NIK, KK, atau alamatnya masih kosong.</span>
+    <a class="pd-tombol" href="#">Lihat Data Belum Lengkap</a>
+  </div>
+</section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

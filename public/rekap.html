@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.rk-head h1{font-size:22px;margin:0}
+.rk-head p{margin:4px 0 16px;color:var(--warna-teks-redup)}
+.rk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.rk-stat{background:#fff;border:1px solid #e5e7eb;border-left:4px solid var(--c,#1f7a4d);border-radius:12px;padding:14px 16px}
+.rk-stat small{display:block;color:var(--warna-teks-redup);font-size:12px}
+.rk-stat b{display:block;font-size:28px;line-height:1.2;margin-top:4px}
+.rk-jenis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 18px}
+.rk-jenis button{text-align:left;background:#fff;border:1px solid #d9dee3;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit}
+.rk-jenis button:hover{background:#f6faf7}
+.rk-jenis button.on{border:2px solid #1f7a4d;background:#eef7f1;padding:11px 13px}
+.rk-jenis b{display:block;font-size:14px}
+.rk-jenis span{font-size:12px;color:var(--warna-teks-redup)}
+.rk-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.rk-filter label{display:block;font-size:12px;color:var(--warna-teks-redup);margin-bottom:4px}
+.rk-filter .mati{opacity:.45;pointer-events:none}
+.rk-tabel{overflow:auto;border:1px solid #eef0f2;border-radius:10px;margin-top:10px}
+.rk-tabel table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.rk-tabel th{background:#f6f8f7;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--warna-teks-redup);padding:10px 12px;white-space:nowrap}
+.rk-tabel td{padding:10px 12px;border-top:1px solid #f0f2f4;white-space:nowrap}
+.rk-kosong{text-align:center;color:var(--warna-teks-redup);padding:26px 10px}
+.rk-unduh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.rk-format{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.rk-format button{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
+.rk-format button.on{border:2px solid #1f7a4d;background:#eef7f1;padding:6px 13px}
+.rk-judul{font-weight:700;font-size:15px;margin:0}
+</style>
+</head>
+<body translate="no">
+<aside class="sidebar">
+  <div class="brand">SID Tengket<small>Kecamatan Cibadak</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="peristiwa.html">Arsip Peristiwa</a>
+    <a href="rekap.html" class="aktif">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+  <div class="versi">SID Kemendesa v2.4</div>
+</aside>
+
+<main class="utama">
+  <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
+  <div class="rk-head">
+    <h1>Rekap dan Ekspor Data</h1>
+    <p>Pilih data yang ingin dilaporkan, lihat pratinjau, lalu unduh.</p>
+  </div>
+
+  <div class="rk-stats" id="stats"></div>
+
+  <section class="kartu" style="margin-bottom:14px">
+    <p class="rk-judul">1. Pilih jenis rekap</p>
+    <div class="rk-jenis" id="jenis">
+      <button type="button" data-j="warga" class="on"><b>Seluruh warga</b><span>Buku induk</span></button>
+      <button type="button" data-j="pindah"><b>Pindah keluar</b><span>Per periode</span></button>
+      <button type="button" data-j="meninggal"><b>Warga meninggal</b><span>Per periode</span></button>
+      <button type="button" data-j="peristiwa"><b>Arsip peristiwa</b><span>Hasil impor spreadsheet</span></button>
+    </div>
+
+    <p class="rk-judul">2. Saring data</p>
+    <div class="rk-filter">
+      <div id="boxDesa"><label for="desa">Desa</label>
+        <select id="desa" style="width:100%"><option value="">Semua desa</option></select></div>
+      <div id="boxStatus"><label for="status">Status</label>
+        <select id="status" style="width:100%">
+          <option value="">Semua</option><option value="aktif" selected>Aktif</option>
+          <option value="pindah">Pindah</option><option value="meninggal">Meninggal</option>
+        </select></div>
+      <div><label for="dari" id="lbDari">Dari tanggal didata</label><input id="dari" type="date" style="width:100%"></div>
+      <div><label for="sampai">Sampai tanggal</label><input id="sampai" type="date" style="width:100%"></div>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <p class="rk-judul">3. Pratinjau <span id="info" style="font-weight:400;color:var(--warna-teks-redup)"></span></p>
+    <div class="rk-tabel" id="tabel"><p class="rk-kosong">Memuat data...</p></div>
+    <div class="rk-unduh">
+      <div class="rk-format">
+        <span>Format:</span>
+        <button type="button" data-f="xlsx" class="on">Excel (.xlsx)</button>
+        <button type="button" data-f="csv">CSV</button>
+      </div>
+      <button type="button" class="btn" id="unduh">Unduh rekap</button>
+    </div>
+    <p id="pesan" class="redup" style="margin:8px 0 0;min-height:18px"></p>
+  </section>
+</main>
+
+<script>
+const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s) => document.querySelector(s);
+const angka = (n) => Number(n || 0).toLocaleString('id-ID');
+
+const api = async (url) => {
+  const r = await fetch(url);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan');
+  return d;
+};
+
+let jenis = 'warga', format = 'xlsx';
+const LABEL_TGL = {
+  warga: 'Dari tanggal didata', pindah: 'Dari tanggal pindah',
+  meninggal: 'Dari tanggal meninggal', peristiwa: 'Dari tanggal dicatat'
+};
+
+function parameter() {
+  const p = new URLSearchParams({ jenis });
+  if (!$('#boxDesa').classList.contains('mati') && $('#desa').value) p.set('desa', $('#desa').value);
+  if (!$('#boxStatus').classList.contains('mati') && $('#status').value) p.set('status', $('#status').value);
+  if ($('#dari').value) p.set('dari', $('#dari').value);
+  if ($('#sampai').value) p.set('sampai', $('#sampai').value);
+  return p;
+}
+
+function aturFilter() {
+  $('#boxDesa').classList.toggle('mati', jenis === 'peristiwa');
+  $('#boxStatus').classList.toggle('mati', jenis !== 'warga');
+  $('#lbDari').textContent = LABEL_TGL[jenis];
+}
+
+async function muatRingkasan() {
+  try {
+    const s = await api('/api/rekap/ringkasan');
+    $('#stats').innerHTML = `
+      <div class="rk-stat"><small>Warga aktif</small><b>${angka(s.aktif)}</b></div>
+      <div class="rk-stat"><small>Kepala keluarga</small><b>${angka(s.kk)}</b></div>
+      <div class="rk-stat" style="--c:#2f7fb8"><small>Pindah keluar</small><b>${angka(s.pindah)}</b></div>
+      <div class="rk-stat" style="--c:#6b7280"><small>Meninggal</small><b>${angka(s.meninggal)}</b></div>`;
+  } catch (e) { $('#stats').innerHTML = ''; }
+}
+
+async function muatDesa() {
+  try {
+    const list = await api('/api/desa');
+    $('#desa').innerHTML = '<option value="">Semua desa</option>' + list.map(d => `<option>${esc(d)}</option>`).join('');
+  } catch (e) { /* abaikan */ }
+}
+
+async function muat() {
+  $('#pesan').textContent = '';
+  try {
+    const r = await api('/api/rekap?' + parameter());
+    $('#info').textContent = '(' + r.rows.length + ' dari ' + angka(r.total) + ' baris)';
+    $('#tabel').innerHTML = r.rows.length
+      ? '<table><tr>' + r.kolom.map(k => `<th>${esc(k.label)}</th>`).join('') + '</tr>' +
+        r.rows.map(x => '<tr>' + r.kolom.map(k => `<td>${esc(x[k.key])}</td>`).join('') + '</tr>').join('') + '</table>'
+      : '<p class="rk-kosong">Tidak ada data untuk pilihan ini.</p>';
+  } catch (e) {
+    $('#info').textContent = '';
+    $('#tabel').innerHTML = '<p class="rk-kosong">' + esc(e.message) + '</p>';
+  }
+}
+
+$('#jenis').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-j]');
+  if (!b) return;
+  jenis = b.dataset.j;
+  document.querySelectorAll('#jenis button').forEach(x => x.classList.toggle('on', x === b));
+  aturFilter(); muat();
+});
+
+document.querySelector('.rk-format').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-f]');
+  if (!b) return;
+  format = b.dataset.f;
+  document.querySelectorAll('.rk-format button').forEach(x => x.classList.toggle('on', x === b));
+});
+
+['desa', 'status', 'dari', 'sampai'].forEach(id => $('#' + id).addEventListener('change', muat));
+
+$('#unduh').addEventListener('click', () => {
+  const p = parameter(); p.set('format', format);
+  $('#pesan').textContent = 'Menyiapkan file ' + (format === 'xlsx' ? 'Excel' : 'CSV') + '...';
+  window.location.href = '/api/rekap/unduh?' + p;
+});
+
+aturFilter(); muatRingkasan(); muatDesa(); muat();
+</script>
+</body>
+</html>

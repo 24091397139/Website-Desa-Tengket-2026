@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Desa Tengket</title>
+  <style>
+    :root {
+      --hijau: #1f7a4d;
+      --hijau-tua: #165c39;
+      --hijau-muda: #e8f3ec;
+      --teks: #1c2b24;
+      --teks-redup: #5b6b63;
+      --garis: #d5ddd8;
+      --merah: #b42318;
+      --merah-muda: #fdecea;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--teks);
+      background: var(--hijau-muda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .kotak {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .lencana {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--hijau-tua);
+      background: var(--hijau-muda);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+    .sub { margin: 0 0 22px; font-size: 14px; color: var(--teks-redup); line-height: 1.5; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .bidang { margin-bottom: 16px; }
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--teks);
+      border: 1px solid var(--garis);
+      border-radius: 8px;
+      background: #fff;
+    }
+    input:focus { outline: 3px solid rgba(31,122,77,.25); border-color: var(--hijau); }
+    .sandi { position: relative; }
+    .sandi input { padding-right: 78px; }
+    .lihat {
+      position: absolute; right: 6px; top: 6px; height: 34px;
+      padding: 0 12px; border: 0; border-radius: 6px;
+      background: transparent; color: var(--hijau-tua);
+      font-size: 14px; font-family: inherit; cursor: pointer;
+    }
+    .lihat:hover { background: var(--hijau-muda); }
+    .galat {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--merah);
+      background: var(--merah-muda);
+      border-radius: 8px;
+    }
+    .galat.tampil { display: block; }
+    .masuk {
+      width: 100%; height: 48px; border: 0; border-radius: 8px;
+      background: var(--hijau); color: #fff;
+      font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer;
+    }
+    .masuk:hover { background: var(--hijau-tua); }
+    .masuk:disabled { background: #7aa890; cursor: wait; }
+    .kaki { margin: 18px 0 0; font-size: 13px; color: var(--teks-redup); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="kotak">
+    <span class="lencana">Sistem Informasi Tengket </span>
+    <h1>Masuk ke sistem desa</h1>
+    <p class="sub">Khusus perangkat desa. Gunakan kata sandi yang sudah di tentukan.</p>
+
+    <div id="galat" class="galat" role="alert"></div>
+
+    <form id="form" novalidate>
+      <div class="bidang">
+        <label for="username">Nama pengguna</label>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required>
+      </div>
+      <div class="bidang">
+        <label for="password">Kata sandi</label>
+        <div class="sandi">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="lihat" id="lihat" aria-label="Tampilkan kata sandi">Lihat</button>
+        </div>
+      </div>
+      <button type="submit" class="masuk" id="tombol">Masuk</button>
+    </form>
+
+    <p class="kaki">Lupa kata sandi? Hubungi admin desa.</p>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const galat = document.getElementById('galat');
+    const tombol = document.getElementById('tombol');
+    const sandi = document.getElementById('password');
+    const lihat = document.getElementById('lihat');
+
+    lihat.addEventListener('click', () => {
+      const tampil = sandi.type === 'password';
+      sandi.type = tampil ? 'text' : 'password';
+      lihat.textContent = tampil ? 'Sembunyi' : 'Lihat';
+    });
+
+    function tampilkanGalat(teks) {
+      galat.textContent = teks;
+      galat.classList.add('tampil');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      galat.classList.remove('tampil');
+
+      const username = document.getElementById('username').value.trim();
+      const password = sandi.value;
+      if (!username || !password) {
+        tampilkanGalat('Isi nama pengguna dan kata sandi.');
+        return;
+      }
+
+      tombol.disabled = true;
+      tombol.textContent = 'Memeriksa...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          tampilkanGalat(data.pesan || 'Gagal masuk. Coba lagi.');
+          return;
+        }
+        window.location.href = '/index.html';
+      } catch (err) {
+        tampilkanGalat('Tidak bisa terhubung ke server. Pastikan server menyala.');
+      } finally {
+        tombol.disabled = false;
+        tombol.textContent = 'Masuk';
+      }
+    });
+  </script>
+</body>
+</html>

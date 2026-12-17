@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body translate="no">
+<aside class="sidebar">
+  <div class="brand">SID Tengket<small>Kecamatan Arosbaya</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html" class="aktif">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="rekap.html">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+  <div class="versi">Sistem Informasi Tengket</div>
+</aside>
+
+<main class="utama">
+  <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
+  <h1 style="font-size:22px">Data Warga (Buku Induk)</h1>
+  <p style="color:var(--warna-teks-redup);margin:4px 0 16px">Cari, saring, dan ubah data seluruh warga. Maksimal 500 baris ditampilkan.</p>
+
+  <section class="kartu" style="margin-bottom:14px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="cari" type="text" placeholder="Cari nama, NIK, atau No. KK..." style="flex:1;min-width:220px">
+      <select id="status">
+        <option value="">Semua status</option>
+        <option value="aktif" selected>Aktif</option>
+        <option value="pindah">Pindah</option>
+        <option value="meninggal">Meninggal</option>
+      </select>
+      <select id="desa"><option value="">Semua desa</option></select>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <h3>Daftar Warga <span id="jumlah" style="font-weight:normal"></span></h3>
+    <div id="daftar"><p class="redup">Memuat data...</p></div>
+  </section>
+
+  <dialog id="dlg" style="border:1px solid #ccc;border-radius:12px;padding:20px;max-width:620px;width:92%">
+    <h3 style="margin-top:0">Ubah Data Warga</h3>
+    <input type="hidden" id="e_id">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label for="e_noKK">No. KK</label><input id="e_noKK" type="text" maxlength="16"></div>
+      <div><label for="e_nik">NIK</label><input id="e_nik" type="text" maxlength="16"></div>
+      <div style="grid-column:1/-1"><label for="e_nama">Nama Lengkap</label><input id="e_nama" type="text"></div>
+      <div><label for="e_jk">Jenis Kelamin</label>
+        <select id="e_jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+      <div><label for="e_hubungan">Status dalam KK</label>
+        <select id="e_hubungan"><option>Anak</option><option>Kepala Keluarga</option><option>Istri</option><option>Orang Tua</option></select></div>
+      <div><label for="e_tempatLahir">Tempat Lahir</label><input id="e_tempatLahir" type="text"></div>
+      <div><label for="e_tanggalLahir">Tanggal Lahir</label><input id="e_tanggalLahir" type="date"></div>
+      <div><label for="e_desa">Desa</label><input id="e_desa" type="text" list="daftarDesa"></div>
+      <div><label for="e_dusun">Dusun</label><input id="e_dusun" type="text"></div>
+      <div><label for="e_rt">RT</label><input id="e_rt" type="text"></div>
+      <div><label for="e_rw">RW</label><input id="e_rw" type="text"></div>
+    </div>
+    <datalist id="daftarDesa"></datalist>
+    <p id="e_pesan" class="redup" style="min-height:20px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn garis" id="e_batal">Batal</button>
+      <button type="button" class="btn" id="e_simpan">Simpan Perubahan</button>
+    </div>
+  </dialog>
+</main>
+
+<script>
+const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s) => document.querySelector(s);
+
+const api = async (url, body, method) => {
+  const r = await fetch(url, body ? {
+    method: method || 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  } : undefined);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan');
+  return d;
+};
+
+let rows = [];
+
+async function muatDesa() {
+  try {
+    const list = await api('/api/desa');
+    $('#desa').innerHTML = '<option value="">Semua desa</option>' + list.map(d => `<option>${esc(d)}</option>`).join('');
+    $('#daftarDesa').innerHTML = list.map(d => `<option value="${esc(d)}">`).join('');
+  } catch (e) { /* abaikan */ }
+}
+
+async function muat() {
+  const p = new URLSearchParams({ q: $('#cari').value.trim(), status: $('#status').value, desa: $('#desa').value });
+  try {
+    rows = await api('/api/buku-induk?' + p);
+    $('#jumlah').textContent = '(' + rows.length + ')';
+    $('#daftar').innerHTML = rows.length
+      ? '<div class="tabel-wrap"><table><tr><th>Nama</th><th>NIK</th><th>No. KK</th><th>JK</th><th>Tgl Lahir</th><th>Status KK</th><th>Desa</th><th>Dusun</th><th>RT/RW</th><th>Status</th><th></th></tr>' +
+        rows.map((x, i) => `<tr><td>${esc(x.nama)}</td><td>${esc(x.nik)}</td><td>${esc(x.noKK)}</td><td>${esc(x.jk)}</td><td>${esc(x.tanggalLahir)}</td><td>${esc(x.hubungan)}</td><td>${esc(x.desa)}</td><td>${esc(x.dusun)}</td><td>${esc(x.rt)}/${esc(x.rw)}</td><td>${esc(x.status)}</td><td><button type="button" class="btn garis" data-i="${i}">Ubah</button></td></tr>`).join('') +
+        '</table></div>'
+      : '<p class="redup">Tidak ada data yang cocok.</p>';
+  } catch (e) { $('#daftar').innerHTML = '<p class="redup">' + esc(e.message) + '</p>'; }
+}
+
+$('#daftar').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  const w = rows[b.dataset.i];
+  $('#e_id').value = w.id;
+  for (const k of ['noKK', 'nik', 'nama', 'jk', 'hubungan', 'tempatLahir', 'tanggalLahir', 'desa', 'dusun', 'rt', 'rw'])
+    $('#e_' + k).value = w[k] ?? '';
+  $('#e_pesan').textContent = '';
+  $('#dlg').showModal();
+});
+
+$('#e_batal').addEventListener('click', () => $('#dlg').close());
+$('#e_simpan').addEventListener('click', async () => {
+  const d = {};
+  for (const k of ['noKK', 'nik', 'nama', 'jk', 'hubungan', 'tempatLahir', 'tanggalLahir', 'desa', 'dusun', 'rt', 'rw'])
+    d[k] = $('#e_' + k).value.trim();
+  try {
+    await api('/api/warga/' + $('#e_id').value, d, 'PUT');
+    $('#dlg').close();
+    muatDesa(); muat();
+  } catch (err) { $('#e_pesan').textContent = err.message; }
+});
+
+let t;
+$('#cari').addEventListener('input', () => { clearTimeout(t); t = setTimeout(muat, 300); });
+$('#status').addEventListener('change', muat);
+$('#desa').addEventListener('change', muat);
+muatDesa(); muat();
+</script>
+</body>
+</html>

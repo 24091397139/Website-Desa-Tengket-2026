@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pn-head h1{font-size:22px;margin:0}
+.pn-head p{margin:4px 0 16px;color:var(--warna-teks-redup)}
+.pn-cari{width:100%;margin-bottom:14px}
+.pn-cepat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
+.pn-cepat div{display:flex;gap:10px;align-items:flex-start}
+.pn-no{flex:none;width:28px;height:28px;border-radius:50%;background:#e6f4ec;color:#1f7a4d;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pn-cepat b{display:block;font-size:14px}
+.pn-cepat span{font-size:12px;color:var(--warna-teks-redup)}
+.pn-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pn-list details{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 16px}
+.pn-list summary{cursor:pointer;font-weight:700;font-size:15px}
+.pn-list details[open] summary{margin-bottom:8px}
+.pn-list ol,.pn-list ul{margin:6px 0 0 20px;padding:0;line-height:1.75;font-size:14px}
+.pn-cat{margin:10px 0 0;padding:9px 12px;background:#fdf1dc;color:#7a4b00;border-radius:8px;font-size:13px}
+.pn-link{display:inline-block;margin-top:10px;font-size:13px}
+.pn-kosong{text-align:center;color:var(--warna-teks-redup);padding:24px 10px}
+</style>
+</head>
+<body translate="no">
+<aside class="sidebar">
+  <div class="brand">SID Tengket<small>Kecamatan Cibadak</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="peristiwa.html">Arsip Peristiwa</a>
+    <a href="rekap.html">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html" class="aktif">Panduan</a>
+  </nav>
+  <div class="versi">SID Kemendesa v2.4</div>
+</aside>
+
+<main class="utama">
+  <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
+  <div class="pn-head">
+    <h1>Panduan Penggunaan</h1>
+    <p>Langkah singkat untuk setiap menu di aplikasi ini.</p>
+  </div>
+
+  <input id="cari" class="pn-cari" type="text" placeholder="Cari bantuan, misalnya pindah keluar">
+
+  <section class="kartu">
+    <b style="font-size:15px">Mulai cepat</b>
+    <div class="pn-cepat">
+      <div><span class="pn-no">1</span><p style="margin:0"><b>Tambah warga</b><span>Isi formulir data baru</span></p></div>
+      <div><span class="pn-no">2</span><p style="margin:0"><b>Lengkapi data</b><span>Periksa di Buku Induk</span></p></div>
+      <div><span class="pn-no">3</span><p style="margin:0"><b>Verifikasi</b><span>Centang di Pendataan Tahunan</span></p></div>
+      <div><span class="pn-no">4</span><p style="margin:0"><b>Unduh rekap</b><span>Untuk laporan desa</span></p></div>
+    </div>
+  </section>
+
+  <div class="pn-list" id="daftar">
+    <details open>
+      <summary>Menambah warga baru</summary>
+      <ol>
+        <li>Buka menu <b>Tambah Warga Baru</b>.</li>
+        <li>Pilih keperluan: <b>Kelahiran</b> atau <b>Warga Pindahan</b>.</li>
+        <li>Isi No. KK, NIK, nama, jenis kelamin, tempat dan tanggal lahir.</li>
+        <li>Pilih desa. Kalau desanya tidak ada di daftar, pilih <b>Lainnya</b> lalu ketik namanya.</li>
+        <li>Ketik nama dusun, lalu isi RT dan RW.</li>
+        <li>Periksa kotak <b>Pratinjau Data Langsung</b>, lalu klik <b>Simpan Data Warga Baru</b>.</li>
+      </ol>
+      <p class="pn-cat">NIK dan No. KK harus 16 digit angka. NIK yang sudah terdaftar tidak bisa dipakai lagi.</p>
+      <a class="pn-link" href="tambah-warga.html">Buka Tambah Warga Baru →</a>
+    </details>
+
+    <details>
+      <summary>Mencari dan mengubah data di Buku Induk</summary>
+      <ol>
+        <li>Buka <b>Data Warga (Buku Induk)</b>.</li>
+        <li>Ketik nama, NIK, atau No. KK di kolom cari.</li>
+        <li>Saring berdasarkan status (aktif, pindah, meninggal) atau desa.</li>
+        <li>Klik <b>Ubah</b> pada baris warga, perbaiki datanya, lalu <b>Simpan Perubahan</b>.</li>
+      </ol>
+      <a class="pn-link" href="data-warga.html">Buka Buku Induk →</a>
+    </details>
+
+    <details>
+      <summary>Mencatat warga pindah keluar</summary>
+      <ol>
+        <li>Buka <b>Pindah Keluar</b>.</li>
+        <li>Cari warga dengan nama, NIK, atau No. KK, lalu centang yang pindah. Satu keluarga bisa dicentang sekaligus.</li>
+        <li>Isi tanggal pindah dan alasan pindah.</li>
+        <li>Isi alamat tujuan: desa atau kelurahan dan kabupaten atau kota wajib diisi.</li>
+        <li>Klik <b>Simpan Catatan Pindah Keluar</b>. Status warga berubah menjadi <b>pindah</b>.</li>
+      </ol>
+      <p class="pn-cat">Hanya warga berstatus aktif yang bisa dicari di sini.</p>
+      <a class="pn-link" href="pindah-keluar.html">Buka Pindah Keluar →</a>
+    </details>
+
+    <details>
+      <summary>Mencatat warga meninggal</summary>
+      <ol>
+        <li>Buka <b>Warga Meninggal</b>.</li>
+        <li>Ketik nama warga, pilih tanggal meninggal, lalu klik <b>Cari</b>.</li>
+        <li>Klik <b>Tandai Meninggal</b> pada warga yang benar, lalu konfirmasi.</li>
+        <li>Warga muncul di <b>Daftar Warga Meninggal</b> dan jumlah penduduk aktif ikut berkurang.</li>
+      </ol>
+      <p class="pn-cat">Periksa dusun dan RT sebelum menekan tombol, karena nama yang sama bisa dimiliki beberapa orang.</p>
+      <a class="pn-link" href="warga-meninggal.html">Buka Warga Meninggal →</a>
+    </details>
+
+    <details>
+      <summary>Pendataan tahunan</summary>
+      <ol>
+        <li>Buka <b>Pendataan Tahunan</b> dan pastikan tahunnya benar (gunakan tombol ‹ dan ›).</li>
+        <li>Periksa daftar warga yang belum diverifikasi. Kalau ada data yang salah, ubah dulu di Buku Induk.</li>
+        <li>Centang warga yang datanya sudah benar, lalu klik <b>Verifikasi</b>.</li>
+        <li>Batang kemajuan per desa naik sesuai jumlah yang selesai.</li>
+      </ol>
+      <a class="pn-link" href="pendataan.html">Buka Pendataan Tahunan →</a>
+    </details>
+
+    <details>
+      <summary>Rekap dan ekspor data</summary>
+      <ol>
+        <li>Buka <b>Rekap &amp; Ekspor Data</b>.</li>
+        <li>Pilih jenis rekap: seluruh warga, pindah keluar, warga meninggal, atau arsip peristiwa.</li>
+        <li>Saring menurut desa, status, atau rentang tanggal. Pratinjau di bawahnya ikut berubah.</li>
+        <li>Pilih format <b>Excel</b> atau <b>CSV</b>, lalu klik <b>Unduh rekap</b>.</li>
+      </ol>
+      <p class="pn-cat">Gunakan Excel kalau datanya berisi NIK, supaya angka 16 digit tidak berubah bentuk.</p>
+      <a class="pn-link" href="rekap.html">Buka Rekap →</a>
+    </details>
+
+    <details>
+      <summary>Arsip peristiwa</summary>
+      <ul>
+        <li>Berisi laporan kelahiran dan kematian dari spreadsheet lama yang diimpor.</li>
+        <li>Ketik nama atau alamat di kolom cari, atau saring menurut Meninggal dan Kelahiran.</li>
+        <li>Data ini hanya arsip. Jumlah penduduk aktif tidak berubah karenanya.</li>
+      </ul>
+      <a class="pn-link" href="peristiwa.html">Buka Arsip Peristiwa →</a>
+    </details>
+
+    <details>
+      <summary>Pertanyaan yang sering muncul</summary>
+      <ul>
+        <li><b>Nama warga tidak ketemu saat mencatat pindah atau meninggal.</b> Pencarian hanya menampilkan warga aktif. Cek statusnya di Buku Induk.</li>
+        <li><b>Muncul "NIK sudah terdaftar".</b> Warga itu sudah ada. Cari namanya di Buku Induk.</li>
+        <li><b>Data warga salah ketik.</b> Ubah lewat tombol <b>Ubah</b> di Buku Induk.</li>
+        <li><b>Salah mencatat pindah atau meninggal.</b> Belum ada tombol untuk membatalkan. Minta admin mengembalikan statusnya di database.</li>
+        <li><b>Halaman tampil dalam bahasa lain.</b> Browser menerjemahkan otomatis. Klik ikon terjemahan di kolom alamat dan pilih tampilkan versi asli.</li>
+      </ul>
+    </details>
+  </div>
+  <p id="kosong" class="pn-kosong" style="display:none">Tidak ada topik yang cocok dengan pencarianmu.</p>
+</main>
+
+<script>
+const kotak = document.getElementById('cari');
+const topik = [...document.querySelectorAll('#daftar details')];
+kotak.addEventListener('input', () => {
+  const q = kotak.value.trim().toLowerCase();
+  let ada = 0;
+  topik.forEach(d => {
+    const cocok = !q || d.textContent.toLowerCase().includes(q);
+    d.style.display = cocok ? '' : 'none';
+    if (q && cocok) d.open = true;
+    if (cocok) ada++;
+  });
+  document.getElementById('kosong').style.display = ada ? 'none' : 'block';
+});
+</script>
+</body>
+</html>

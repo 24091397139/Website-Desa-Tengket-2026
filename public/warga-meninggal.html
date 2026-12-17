@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">SID Tengket<small>Kecamatan Arosbaya</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html" class="aktif">Warga Meninggal</a>
+    <a href="rekap.html">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+  <div class="versi">Sistem Informasi Tengket</div>
+</aside>
+
+<main class="utama">
+  <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
+  <h1 style="font-size:22px">Warga Meninggal</h1>
+  <p style="color:var(--warna-teks-redup);margin:4px 0 16px">Catat warga yang meninggal dan lihat daftarnya.</p>
+
+  <section class="kartu" style="margin-bottom:14px">
+    <h3>Catat Warga Meninggal</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <input id="namaCari" type="text" placeholder="Ketik nama warga..." style="flex:1;min-width:200px">
+      <input id="tglMeninggal" type="date" title="Tanggal meninggal">
+      <button id="btnCari" type="button" class="btn">Cari</button>
+    </div>
+    <div id="hasilCari"></div>
+  </section>
+
+  <section class="kartu">
+    <h3>Daftar Warga Meninggal <span id="jumlah" style="font-weight:normal"></span></h3>
+    <input id="filter" type="text" placeholder="Cari di daftar (nama atau NIK)..." style="width:60%;margin:10px 0">
+    <div id="daftar"><p class="redup">Memuat data...</p></div>
+  </section>
+</main>
+
+<script>
+const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const api = async (url, body) => {
+  const r = await fetch(url, body ? {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  } : undefined);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan');
+  return d;
+};
+
+// tanggal hari ini (waktu lokal)
+const hariIni = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+document.getElementById('tglMeninggal').value = hariIni();
+
+let cache = [];
+
+async function muatDaftar() {
+  const q = document.getElementById('filter').value.trim();
+  const box = document.getElementById('daftar');
+  try {
+    const rows = await api('/api/kematian?q=' + encodeURIComponent(q));
+    document.getElementById('jumlah').textContent = '(' + rows.length + ')';
+    box.innerHTML = rows.length
+      ? '<div class="tabel-wrap"><table><tr><th>Tanggal</th><th>Nama</th><th>NIK</th><th>JK</th><th>Tgl Lahir</th><th>Desa</th><th>Dusun</th><th>RT/RW</th></tr>' +
+        rows.map(x => `<tr><td>${esc(x.tanggal)}</td><td>${esc(x.nama)}</td><td>${esc(x.nik)}</td><td>${esc(x.jk)}</td><td>${esc(x.tanggalLahir)}</td><td>${esc(x.desa)}</td><td>${esc(x.dusun)}</td><td>${esc(x.rt)}/${esc(x.rw)}</td></tr>`).join('') +
+        '</table></div>'
+      : '<p class="redup">Belum ada warga meninggal yang tercatat.</p>';
+  } catch (e) { box.innerHTML = '<p class="redup">' + esc(e.message) + '</p>'; }
+}
+
+async function cariWarga() {
+  const nama = document.getElementById('namaCari').value.trim();
+  const box = document.getElementById('hasilCari');
+  if (!nama) { box.innerHTML = '<p class="redup">Ketik nama dulu.</p>'; return; }
+  try {
+    cache = await api('/api/warga?status=aktif&q=' + encodeURIComponent(nama));
+    box.innerHTML = cache.length
+      ? cache.map((w, i) => `<div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">
+          <span>${esc(w.nama)} · ${esc(w.dusun)}, RT ${esc(w.rt)}/RW ${esc(w.rw)}</span>
+          <button type="button" class="btn" data-i="${i}">Tandai Meninggal</button></div>`).join('')
+      : '<p class="redup">Warga aktif dengan nama tersebut tidak ditemukan.</p>';
+  } catch (e) { box.innerHTML = '<p class="redup">' + esc(e.message) + '</p>'; }
+}
+
+document.getElementById('hasilCari').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-i]');
+  if (!btn) return;
+  const w = cache[btn.dataset.i];
+  const tgl = document.getElementById('tglMeninggal').value || hariIni();
+  if (!confirm('Tandai ' + w.nama + ' meninggal pada ' + tgl + '?')) return;
+  try {
+    await api('/api/kematian', { nik: w.nik, tanggal: tgl });
+    document.getElementById('hasilCari').innerHTML = '<p class="redup">' + esc(w.nama) + ' sudah dicatat.</p>';
+    document.getElementById('namaCari').value = '';
+    muatDaftar();
+  } catch (err) { alert(err.message); }
+});
+
+document.getElementById('btnCari').addEventListener('click', cariWarga);
+document.getElementById('namaCari').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cariWarga(); } });
+let t;
+document.getElementById('filter').addEventListener('input', () => { clearTimeout(t); t = setTimeout(muatDaftar, 300); });
+muatDaftar();
+</script>
+</body>
+</html>

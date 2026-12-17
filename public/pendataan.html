@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+  <style>
+.pd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pd-head h1{font-size:22px;margin:0}
+.pd-head p{margin:4px 0 0;color:var(--warna-teks-redup)}
+.pd-tahun{display:flex;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+.pd-tahun button{border:0;background:transparent;font-size:20px;line-height:1;padding:8px 14px;cursor:pointer;color:#1f7a4d}
+.pd-tahun button:hover{background:#eef7f1}
+.pd-tahun span{min-width:70px;text-align:center;font-weight:700;font-size:16px}
+
+.pd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.pd-stat{background:#fff;border:1px solid #e5e7eb;border-left:4px solid var(--c,#1f7a4d);border-radius:12px;padding:14px 16px}
+.pd-stat small{display:block;color:var(--warna-teks-redup);font-size:12px}
+.pd-stat b{display:block;font-size:28px;line-height:1.2;margin-top:4px}
+.pd-stat em{font-style:normal;font-size:12px;color:var(--warna-teks-redup)}
+
+.pd-grid{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px;align-items:start}
+@media (max-width:1000px){.pd-grid{grid-template-columns:1fr}}
+
+.pd-bar{background:#e8ecef;border-radius:999px;height:10px;overflow:hidden}
+.pd-bar i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.pd-desa{margin:14px 0}
+.pd-desa .baris{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.pd-desa .baris span:last-child{color:var(--warna-teks-redup)}
+.pd-total{padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid #eef0f2}
+.pd-total .besar{font-size:34px;font-weight:700}
+
+.pd-aksi{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.pd-aksi input[type=text]{flex:1;min-width:180px}
+.pd-aksi button:disabled{opacity:.5;cursor:not-allowed}
+.pd-pesan{min-height:20px;font-size:13px;margin:0 0 8px}
+.pd-pesan.ok{color:#1f7a4d}
+.pd-pesan.err{color:#b42318}
+
+.pd-tabel{max-height:520px;overflow:auto;border:1px solid #eef0f2;border-radius:10px}
+.pd-tabel table{width:100%;border-collapse:collapse;font-size:14px}
+.pd-tabel th{position:sticky;top:0;background:#f6f8f7;text-align:left;font-size:12px;
+  text-transform:uppercase;letter-spacing:.03em;color:var(--warna-teks-redup);padding:10px 12px;z-index:1}
+.pd-tabel td{padding:10px 12px;border-top:1px solid #f0f2f4;vertical-align:middle}
+.pd-tabel tr:hover td{background:#fafcfb}
+.pd-tabel td small{display:block;color:var(--warna-teks-redup);font-size:12px}
+.pd-chip{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pd-chip.ok{background:#e6f4ec;color:#1f7a4d}
+.pd-chip.kurang{background:#fdf1dc;color:#9a6200}
+.pd-kosong{text-align:center;color:var(--warna-teks-redup);padding:28px 10px}
+</style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SID Tengket</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body translate="no">
+<aside class="sidebar">
+  <div class="brand">SID Tengket<small>Kecamatan Arosbaya</small></div>
+  <div class="grup">Menu Administrasi</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="tambah-warga.html">Tambah Warga Baru</a>
+    <a href="data-warga.html">Data Warga (Buku Induk)</a>
+    <a href="pendataan.html" class="aktif">Pendataan Tahunan</a>
+    <a href="pindah-keluar.html">Pindah Keluar</a>
+    <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="rekap.html">Rekap &amp; Ekspor Data</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+  <div class="versi">Sistem Informasi Tengket</div>
+</aside>
+
+<main class="utama">
+  <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
+
+  <div class="pd-head">
+    <div>
+      <h1>Pendataan Tahunan</h1>
+      <p>Periksa data warga aktif, lalu tandai yang sudah diverifikasi pada tahun pendataan.</p>
+    </div>
+    <div class="pd-tahun">
+      <button type="button" id="thnMin" aria-label="Tahun sebelumnya">‹</button>
+      <span id="thnLabel"></span>
+      <button type="button" id="thnPlus" aria-label="Tahun berikutnya">›</button>
+    </div>
+  </div>
+
+  <div class="pd-stats" id="stats"></div>
+
+  <div class="pd-grid">
+    <section class="kartu">
+      <h3 style="margin-top:0">Kemajuan Pendataan</h3>
+      <div id="progres"><p class="pd-kosong">Memuat data...</p></div>
+    </section>
+
+    <section class="kartu">
+      <h3 style="margin-top:0">Belum Diverifikasi <span id="jumlah" style="font-weight:normal"></span></h3>
+      <div class="pd-aksi">
+        <input id="filter" type="text" placeholder="Cari nama, NIK, desa, atau dusun...">
+        <button type="button" class="btn garis" id="semua">Centang semua</button>
+        <button type="button" class="btn" id="verif" disabled>Verifikasi</button>
+      </div>
+      <p id="pesan" class="pd-pesan"></p>
+      <div id="belum" class="pd-tabel"></div>
+      <p style="margin:10px 0 0;font-size:13px">
+        <a href="data-warga.html">Perlu memperbaiki data? Ubah di Buku Induk →</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<script>
+const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s) => document.querySelector(s);
+
+const api = async (url, body) => {
+  const r = await fetch(url, body ? {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  } : undefined);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Terjadi kesalahan');
+  return d;
+};
+
+const TAHUN_INI = new Date().getFullYear();
+let tahun = TAHUN_INI;
+let data = null;
+const dipilih = new Set();
+
+const warna = (p) => p >= 100 ? '#1f7a4d' : p >= 50 ? '#2f7fb8' : '#d98a1f';
+const lengkap = (x) => x.desa && x.dusun && x.rt && x.rw;
+
+function pesan(teks, jenis) {
+  const el = $('#pesan');
+  el.textContent = teks || '';
+  el.className = 'pd-pesan' + (jenis ? ' ' + jenis : '');
+}
+
+async function muat() {
+  $('#thnLabel').textContent = tahun;
+  try {
+    data = await api('/api/pendataan?tahun=' + tahun);
+    dipilih.clear();
+    gambar();
+  } catch (e) {
+    $('#stats').innerHTML = '';
+    $('#progres').innerHTML = '<p class="pd-kosong">' + esc(e.message) + '</p>';
+    $('#belum').innerHTML = '';
+  }
+}
+
+function gambar() {
+  const total = data.desa.reduce((a, x) => a + Number(x.total), 0);
+  const selesai = data.desa.reduce((a, x) => a + (Number(x.selesai) || 0), 0);
+  const belum = total - selesai;
+  const pct = total ? Math.round(selesai * 100 / total) : 0;
+
+  $('#stats').innerHTML = `
+    <div class="pd-stat"><small>Warga aktif</small><b>${total}</b><em>orang</em></div>
+    <div class="pd-stat" style="--c:#1f7a4d"><small>Sudah diverifikasi ${tahun}</small><b>${selesai}</b><em>${pct}% dari total</em></div>
+    <div class="pd-stat" style="--c:#d98a1f"><small>Belum diverifikasi</small><b>${belum}</b><em>orang</em></div>
+    <div class="pd-stat" style="--c:#b42318"><small>Data belum lengkap</small><b>${data.belumLengkap}</b><em>desa/dusun/RT/RW/tempat lahir</em></div>`;
+
+  if (!total) {
+    $('#progres').innerHTML = '<p class="pd-kosong">Belum ada warga aktif.<br><a href="tambah-warga.html">Tambah warga baru</a></p>';
+  } else {
+    $('#progres').innerHTML =
+      `<div class="pd-total"><span class="besar">${pct}%</span> <span style="color:var(--warna-teks-redup)">selesai</span>
+         <div class="pd-bar" style="margin-top:8px"><i style="width:${pct}%;background:${warna(pct)}"></i></div></div>` +
+      data.desa.map(x => {
+        const t = Number(x.total), s = Number(x.selesai) || 0, p = t ? Math.round(s * 100 / t) : 0;
+        return `<div class="pd-desa"><div class="baris"><span>${esc(x.desa)}</span><span>${s}/${t} · ${p}%</span></div>
+          <div class="pd-bar"><i style="width:${p}%;background:${warna(p)}"></i></div></div>`;
+      }).join('');
+  }
+  gambarDaftar();
+}
+
+function tersaring() {
+  const f = $('#filter').value.trim().toLowerCase();
+  return data.belum.filter(x => !f || [x.nama, x.nik, x.desa, x.dusun].join(' ').toLowerCase().includes(f));
+}
+
+function gambarDaftar() {
+  const rows = tersaring();
+  $('#jumlah').textContent = '(' + data.belum.length + ')';
+  $('#belum').innerHTML = rows.length
+    ? '<table><tr><th style="width:36px"></th><th>Warga</th><th>Alamat</th><th>Data</th></tr>' +
+      rows.map(x => `<tr>
+        <td><input type="checkbox" class="cek" value="${x.id}" ${dipilih.has(x.id) ? 'checked' : ''}></td>
+        <td><b>${esc(x.nama)}</b><small>NIK ${esc(x.nik)}</small></td>
+        <td>${esc(x.desa)}<small>Dusun ${esc(x.dusun)} · RT ${esc(x.rt)}/RW ${esc(x.rw)}</small></td>
+        <td><span class="pd-chip ${lengkap(x) ? 'ok' : 'kurang'}">${lengkap(x) ? 'Lengkap' : 'Perlu dilengkapi'}</span></td>
+      </tr>`).join('') + '</table>'
+    : '<p class="pd-kosong">' + (data.belum.length
+        ? 'Tidak ada yang cocok dengan pencarian.'
+        : 'Semua warga aktif sudah diverifikasi untuk tahun ' + tahun + '. 🎉') + '</p>';
+  perbaruiTombol();
+}
+
+function perbaruiTombol() {
+  const n = dipilih.size;
+  $('#verif').disabled = n === 0;
+  $('#verif').textContent = n ? 'Verifikasi (' + n + ')' : 'Verifikasi';
+}
+
+$('#belum').addEventListener('change', (e) => {
+  if (!e.target.classList.contains('cek')) return;
+  const id = Number(e.target.value);
+  e.target.checked ? dipilih.add(id) : dipilih.delete(id);
+  perbaruiTombol();
+});
+
+$('#semua').addEventListener('click', () => {
+  const rows = tersaring();
+  const semuaOn = rows.length && rows.every(x => dipilih.has(x.id));
+  rows.forEach(x => semuaOn ? dipilih.delete(x.id) : dipilih.add(x.id));
+  gambarDaftar();
+});
+
+$('#verif').addEventListener('click', async () => {
+  const ids = [...dipilih];
+  if (!ids.length) return;
+  try {
+    const r = await api('/api/pendataan/verifikasi', { ids, tahun });
+    await muat();
+    pesan(r.jumlah + ' warga berhasil ditandai terverifikasi untuk tahun ' + tahun + '.', 'ok');
+  } catch (e) { pesan(e.message, 'err'); }
+});
+
+let t;
+$('#filter').addEventListener('input', () => { clearTimeout(t); t = setTimeout(gambarDaftar, 200); });
+$('#thnMin').addEventListener('click', () => { tahun--; pesan(''); muat(); });
+$('#thnPlus').addEventListener('click', () => { tahun++; pesan(''); muat(); });
+
+muat();
+</script>
+</body>
+</html>

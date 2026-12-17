@@ -1,0 +1,17 @@
+/* ==== FILE TEMA: ubah nilai di bawah, seluruh tampilan ikut berubah ==== */
+:root {
+  --warna-utama: #1f7a4d;        /* hijau tombol & aksen */
+  --warna-utama-gelap: #17603b;
+  --warna-utama-muda: #e6f4ec;   /* latar panel hijau muda */
+  --warna-bahaya: #c62828;       /* tombol lapor kematian */
+  --warna-abu: #5b6470;          /* tombol catat pindah */
+  --warna-latar: #f6f7f4;
+  --warna-kartu: #ffffff;
+  --warna-teks: #1d2420;
+  --warna-teks-redup: #6b7570;
+  --warna-garis: #dfe5e0;
+  --radius: 10px;
+  --lebar-sidebar: 200px;
+  --font: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --ukuran-dasar: 14px;
+}

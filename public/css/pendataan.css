@@ -1,0 +1,36 @@
+.pd-hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:#fff;border:1px solid #dfe5e0;border-radius:12px;padding:24px;margin-bottom:20px}
+.pd-hero .teks{flex:1 1 360px}
+.pd-hero .label{font-size:12px;font-weight:600;color:#1b6b43}
+.pd-hero h1{margin:6px 0;font-size:24px}
+.pd-hero p{margin:0;color:#5a6a60}
+.pd-hero .progres{flex:1 1 300px}
+.pd-bar{height:12px;border-radius:6px;background:#e3eae5;margin:10px 0 8px;overflow:hidden}
+.pd-bar>div{height:100%;background:#1b6b43}
+
+.pd-baris{display:flex;justify-content:space-between;font-size:13px}
+
+.pd-aksi{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
+.pd-kartu{background:#fff;border:1px solid #dfe5e0;border-top:4px solid #1b6b43;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pd-kartu span{color:#5a6a60;font-size:13px}
+.pd-kartu.biru{border-top-color:#2f6f9f}
+.pd-kartu.abu{border-top-color:#6b7280}
+.pd-kartu.emas{border-top-color:#a86a12}
+.pd-tombol{display:block;text-align:center;text-decoration:none;min-height:44px;line-height:44px;margin-top:auto;border-radius:8px;background:#1b6b43;color:#fff;font-weight:600}
+.pd-kartu.biru .pd-tombol{background:#2f6f9f}
+.pd-kartu.abu .pd-tombol{background:#4b5563}
+.pd-kartu.emas .pd-tombol{background:#8a5710}
+.pd-dua{display:flex;gap:8px;margin-top:auto}
+.pd-dua .pd-tombol{flex:1;margin-top:0}
+
+.pd-angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
+.pd-angka div{background:#fff;border:1px solid #dfe5e0;border-radius:12px;padding:16px}
+.pd-angka small{display:block;color:#5a6a60;font-size:12px}
+.pd-angka b{font-size:26px}
+
+.pd-bawah{display:flex;flex-wrap:wrap;gap:16px}
+.pd-panel{background:#fff;border:1px solid #dfe5e0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.pd-panel.luas{flex:2 1 420px}
+.pd-panel.sempit{flex:1 1 280px;border-left:4px solid #b3261e}
+.pd-panel.sempit .pd-tombol{background:#b3261e}
+.pd-mini{height:8px;border-radius:4px;background:#e3eae5;margin-top:5px}
+.pd-mini>div{height:100%;border-radius:4px;background:#1b6b43}
