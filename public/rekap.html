@@ -3,40 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SID Tengket</title>
+<title>Rekap &amp; Ekspor Data - SID Tengket</title>
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
 <style>
-.rk-head h1{font-size:22px;margin:0}
-.rk-head p{margin:4px 0 16px;color:var(--warna-teks-redup)}
-.rk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.rk-stat{background:#fff;border:1px solid #e5e7eb;border-left:4px solid var(--c,#1f7a4d);border-radius:12px;padding:14px 16px}
-.rk-stat small{display:block;color:var(--warna-teks-redup);font-size:12px}
-.rk-stat b{display:block;font-size:28px;line-height:1.2;margin-top:4px}
-.rk-jenis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 18px}
-.rk-jenis button{text-align:left;background:#fff;border:1px solid #d9dee3;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit}
-.rk-jenis button:hover{background:#f6faf7}
-.rk-jenis button.on{border:2px solid #1f7a4d;background:#eef7f1;padding:11px 13px}
-.rk-jenis b{display:block;font-size:14px}
+.rk-head h1{font-size:25px;font-weight:800;letter-spacing:-0.025em;margin:0}
+.rk-head p{margin:4px 0 18px;color:var(--warna-teks-redup)}
+.rk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.rk-stat{position:relative;overflow:hidden;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-left:4px solid var(--c,var(--warna-utama-terang));border-radius:18px;padding:16px 18px;box-shadow:var(--glass-highlight),var(--glass-shadow);transition:transform 0.26s var(--ease-spring),box-shadow 0.26s var(--ease-spring),background 0.2s}
+.rk-stat:hover{transform:translateY(-4px);background:var(--glass-bg-hover);box-shadow:var(--glass-highlight),var(--glass-shadow-hover)}
+.rk-stat small{display:block;color:var(--warna-teks-redup);font-size:12px;font-weight:600}
+.rk-stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.18;margin-top:4px}
+
+.rk-jenis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0 20px}
+.rk-jenis button{position:relative;overflow:hidden;text-align:left;background:var(--glass-bg-tipis);border:1px solid var(--glass-border);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--warna-teks);transition:all 0.22s var(--ease-spring)}
+.rk-jenis button:hover{background:var(--glass-bg-hover);transform:translateY(-2px);border-color:var(--warna-utama-terang)}
+.rk-jenis button.on{background:var(--warna-utama-muda);border:1.5px solid var(--warna-utama-terang);box-shadow:0 8px 20px var(--warna-utama-glow),inset 0 1px 0 rgba(255,255,255,0.4)}
+.rk-jenis b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
 .rk-jenis span{font-size:12px;color:var(--warna-teks-redup)}
-.rk-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
-.rk-filter label{display:block;font-size:12px;color:var(--warna-teks-redup);margin-bottom:4px}
-.rk-filter .mati{opacity:.45;pointer-events:none}
-.rk-tabel{overflow:auto;border:1px solid #eef0f2;border-radius:10px;margin-top:10px}
+
+.rk-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.rk-filter label{display:block;font-size:12px;font-weight:600;color:var(--warna-teks-redup);margin-bottom:5px}
+.rk-filter .mati{opacity:.42;pointer-events:none;transition:opacity 0.25s}
+
+.rk-tabel{overflow:auto;border:1px solid var(--glass-border-subtle);border-radius:14px;margin-top:12px;background:var(--glass-bg-tipis)}
 .rk-tabel table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
-.rk-tabel th{background:#f6f8f7;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--warna-teks-redup);padding:10px 12px;white-space:nowrap}
-.rk-tabel td{padding:10px 12px;border-top:1px solid #f0f2f4;white-space:nowrap}
-.rk-kosong{text-align:center;color:var(--warna-teks-redup);padding:26px 10px}
-.rk-unduh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.rk-tabel th{background:var(--thead-bg);text-align:left;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--warna-teks-redup);padding:11px 13px;white-space:nowrap}
+.rk-tabel td{padding:10px 13px;border-top:1px solid var(--glass-border-subtle);white-space:nowrap}
+.rk-tabel tr:hover td{background:var(--row-hover)}
+.rk-kosong{text-align:center;color:var(--warna-teks-redup);padding:28px 12px}
+
+.rk-unduh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
 .rk-format{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
-.rk-format button{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}
-.rk-format button.on{border:2px solid #1f7a4d;background:#eef7f1;padding:6px 13px}
-.rk-judul{font-weight:700;font-size:15px;margin:0}
+.rk-format button{position:relative;overflow:hidden;background:var(--glass-bg-tipis);border:1px solid var(--glass-border);border-radius:11px;padding:8px 15px;cursor:pointer;font:inherit;font-weight:600;color:var(--warna-teks);transition:all 0.2s var(--ease-spring)}
+.rk-format button:hover{background:var(--glass-bg-hover);border-color:var(--warna-utama-terang)}
+.rk-format button.on{background:var(--warna-utama-muda);border:1.5px solid var(--warna-utama-terang);color:var(--warna-utama-gelap)}
+[data-theme="dark"] .rk-format button.on{color:#7ef0b5}
+.rk-judul{font-weight:700;font-size:15.5px;margin:0}
 </style>
 </head>
 <body translate="no">
 <aside class="sidebar">
-  <div class="brand">SID Tengket<small>Kecamatan Cibadak</small></div>
+  <div class="brand">SID Tengket<small>Kecamatan Arosbaya</small></div>
   <div class="grup">Menu Administrasi</div>
   <nav>
     <a href="index.html">Dashboard</a>
@@ -49,7 +57,7 @@
     <a href="rekap.html" class="aktif">Rekap &amp; Ekspor Data</a>
     <a href="panduan.html">Panduan</a>
   </nav>
-  <div class="versi">SID Kemendesa v2.4</div>
+  <div class="versi">Sistem Informasi Tengket</div>
 </aside>
 
 <main class="utama">
@@ -61,7 +69,7 @@
 
   <div class="rk-stats" id="stats"></div>
 
-  <section class="kartu" style="margin-bottom:14px">
+  <section class="kartu" style="margin-bottom:16px">
     <p class="rk-judul">1. Pilih jenis rekap</p>
     <div class="rk-jenis" id="jenis">
       <button type="button" data-j="warga" class="on"><b>Seluruh warga</b><span>Buku induk</span></button>
@@ -85,11 +93,11 @@
   </section>
 
   <section class="kartu">
-    <p class="rk-judul">3. Pratinjau <span id="info" style="font-weight:400;color:var(--warna-teks-redup)"></span></p>
+    <p class="rk-judul">3. Pratinjau <span id="info" style="font-weight:500;color:var(--warna-teks-redup)"></span></p>
     <div class="rk-tabel" id="tabel"><p class="rk-kosong">Memuat data...</p></div>
     <div class="rk-unduh">
       <div class="rk-format">
-        <span>Format:</span>
+        <span style="color:var(--warna-teks-redup);font-weight:600">Format:</span>
         <button type="button" data-f="xlsx" class="on">Excel (.xlsx)</button>
         <button type="button" data-f="csv">CSV</button>
       </div>
@@ -99,6 +107,7 @@
   </section>
 </main>
 
+<script src="js/glass.js"></script>
 <script>
 const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -139,8 +148,8 @@ async function muatRingkasan() {
     $('#stats').innerHTML = `
       <div class="rk-stat"><small>Warga aktif</small><b>${angka(s.aktif)}</b></div>
       <div class="rk-stat"><small>Kepala keluarga</small><b>${angka(s.kk)}</b></div>
-      <div class="rk-stat" style="--c:#2f7fb8"><small>Pindah keluar</small><b>${angka(s.pindah)}</b></div>
-      <div class="rk-stat" style="--c:#6b7280"><small>Meninggal</small><b>${angka(s.meninggal)}</b></div>`;
+      <div class="rk-stat" style="--c:#2575b0"><small>Pindah keluar</small><b>${angka(s.pindah)}</b></div>
+      <div class="rk-stat" style="--c:#64748b"><small>Meninggal</small><b>${angka(s.meninggal)}</b></div>`;
   } catch (e) { $('#stats').innerHTML = ''; }
 }
 
@@ -157,8 +166,8 @@ async function muat() {
     const r = await api('/api/rekap?' + parameter());
     $('#info').textContent = '(' + r.rows.length + ' dari ' + angka(r.total) + ' baris)';
     $('#tabel').innerHTML = r.rows.length
-      ? '<table><tr>' + r.kolom.map(k => `<th>${esc(k.label)}</th>`).join('') + '</tr>' +
-        r.rows.map(x => '<tr>' + r.kolom.map(k => `<td>${esc(x[k.key])}</td>`).join('') + '</tr>').join('') + '</table>'
+      ? '<table><thead><tr>' + r.kolom.map(k => `<th>${esc(k.label)}</th>`).join('') + '</tr></thead><tbody>' +
+        r.rows.map(x => '<tr>' + r.kolom.map(k => `<td>${esc(x[k.key])}</td>`).join('') + '</tr>').join('') + '</tbody></table>'
       : '<p class="rk-kosong">Tidak ada data untuk pilihan ini.</p>';
   } catch (e) {
     $('#info').textContent = '';
@@ -185,7 +194,9 @@ document.querySelector('.rk-format').addEventListener('click', (e) => {
 
 $('#unduh').addEventListener('click', () => {
   const p = parameter(); p.set('format', format);
-  $('#pesan').textContent = 'Menyiapkan file ' + (format === 'xlsx' ? 'Excel' : 'CSV') + '...';
+  const label = format === 'xlsx' ? 'Excel' : 'CSV';
+  $('#pesan').textContent = 'Menyiapkan file ' + label + '...';
+  if (window.glassToast) glassToast('Mengunduh rekap ' + label + '...', 'ok');
   window.location.href = '/api/rekap/unduh?' + p;
 });
 

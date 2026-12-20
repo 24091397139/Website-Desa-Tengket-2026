@@ -3,31 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SID Tengket</title>
+<title>Panduan Penggunaan - SID Tengket</title>
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
 <style>
-.pn-head h1{font-size:22px;margin:0}
-.pn-head p{margin:4px 0 16px;color:var(--warna-teks-redup)}
-.pn-cari{width:100%;margin-bottom:14px}
-.pn-cepat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
-.pn-cepat div{display:flex;gap:10px;align-items:flex-start}
-.pn-no{flex:none;width:28px;height:28px;border-radius:50%;background:#e6f4ec;color:#1f7a4d;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pn-head h1{font-size:25px;font-weight:800;letter-spacing:-0.025em;margin:0}
+.pn-head p{margin:4px 0 18px;color:var(--warna-teks-redup)}
+.pn-cari{width:100%;margin-bottom:16px;padding:12px 16px !important;border-radius:14px !important;background:var(--glass-bg-kuat) !important}
+.pn-cepat{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-top:14px}
+.pn-cepat > div{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--glass-bg-tipis);border:1px solid var(--glass-border-subtle);transition:transform 0.22s var(--ease-spring),background 0.2s}
+.pn-cepat > div:hover{transform:translateY(-2px);background:var(--glass-bg-hover)}
+.pn-no{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--warna-utama-terang),var(--warna-utama));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px var(--warna-utama-glow)}
 .pn-cepat b{display:block;font-size:14px}
 .pn-cepat span{font-size:12px;color:var(--warna-teks-redup)}
-.pn-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.pn-list details{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 16px}
-.pn-list summary{cursor:pointer;font-weight:700;font-size:15px}
-.pn-list details[open] summary{margin-bottom:8px}
-.pn-list ol,.pn-list ul{margin:6px 0 0 20px;padding:0;line-height:1.75;font-size:14px}
-.pn-cat{margin:10px 0 0;padding:9px 12px;background:#fdf1dc;color:#7a4b00;border-radius:8px;font-size:13px}
-.pn-link{display:inline-block;margin-top:10px;font-size:13px}
-.pn-kosong{text-align:center;color:var(--warna-teks-redup);padding:24px 10px}
+.pn-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pn-list details{position:relative;overflow:hidden;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:16px;padding:14px 18px;box-shadow:var(--glass-highlight),var(--glass-shadow);transition:transform 0.22s var(--ease-spring),background 0.2s,box-shadow 0.22s}
+.pn-list details:hover{background:var(--glass-bg-hover);transform:translateX(3px)}
+.pn-list details[open]{background:var(--glass-bg-kuat);box-shadow:var(--glass-highlight),var(--glass-shadow-hover)}
+.pn-list summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn-list summary::-webkit-details-marker{display:none}
+.pn-list summary::after{content:'＋';font-size:16px;color:var(--warna-utama);transition:transform 0.25s var(--ease-spring)}
+.pn-list details[open] summary{margin-bottom:10px;color:var(--warna-utama-gelap)}
+[data-theme="dark"] .pn-list details[open] summary{color:var(--warna-utama-terang)}
+.pn-list details[open] summary::after{transform:rotate(45deg)}
+.pn-list ol,.pn-list ul{margin:6px 0 0 20px;padding:0;line-height:1.8;font-size:14px}
+.pn-cat{margin:12px 0 0;padding:10px 14px;background:var(--warna-emas-muda);color:var(--warna-emas);border:1px solid rgba(184,117,20,0.22);border-radius:11px;font-size:13px;font-weight:500}
+.pn-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--warna-utama);transition:transform 0.2s}
+.pn-link:hover{transform:translateX(4px)}
+.pn-kosong{text-align:center;color:var(--warna-teks-redup);padding:28px 10px}
 </style>
 </head>
 <body translate="no">
 <aside class="sidebar">
-  <div class="brand">SID Tengket<small>Kecamatan Cibadak</small></div>
+  <div class="brand">SID Tengket<small>Kecamatan Arosbaya</small></div>
   <div class="grup">Menu Administrasi</div>
   <nav>
     <a href="index.html">Dashboard</a>
@@ -40,7 +48,7 @@
     <a href="rekap.html">Rekap &amp; Ekspor Data</a>
     <a href="panduan.html" class="aktif">Panduan</a>
   </nav>
-  <div class="versi">SID Kemendesa v2.4</div>
+  <div class="versi">Sistem Informasi Tengket</div>
 </aside>
 
 <main class="utama">
@@ -50,10 +58,10 @@
     <p>Langkah singkat untuk setiap menu di aplikasi ini.</p>
   </div>
 
-  <input id="cari" class="pn-cari" type="text" placeholder="Cari bantuan, misalnya pindah keluar">
+  <input id="cari" class="pn-cari" type="text" placeholder="Cari bantuan, misalnya pindah keluar...">
 
   <section class="kartu">
-    <b style="font-size:15px">Mulai cepat</b>
+    <b style="font-size:15.5px">Mulai cepat</b>
     <div class="pn-cepat">
       <div><span class="pn-no">1</span><p style="margin:0"><b>Tambah warga</b><span>Isi formulir data baru</span></p></div>
       <div><span class="pn-no">2</span><p style="margin:0"><b>Lengkapi data</b><span>Periksa di Buku Induk</span></p></div>
@@ -160,6 +168,7 @@
   <p id="kosong" class="pn-kosong" style="display:none">Tidak ada topik yang cocok dengan pencarianmu.</p>
 </main>
 
+<script src="js/glass.js"></script>
 <script>
 const kotak = document.getElementById('cari');
 const topik = [...document.querySelectorAll('#daftar details')];

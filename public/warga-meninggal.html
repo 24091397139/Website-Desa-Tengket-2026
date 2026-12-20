@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SID Tengket</title>
+<title>Warga Meninggal - SID Tengket</title>
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -18,6 +18,7 @@
     <a href="pendataan.html">Pendataan Tahunan</a>
     <a href="pindah-keluar.html">Pindah Keluar</a>
     <a href="warga-meninggal.html" class="aktif">Warga Meninggal</a>
+    <a href="peristiwa.html">Arsip Peristiwa</a>
     <a href="rekap.html">Rekap &amp; Ekspor Data</a>
     <a href="panduan.html">Panduan</a>
   </nav>
@@ -26,26 +27,27 @@
 
 <main class="utama">
   <header class="topbar"><a href="index.html" class="btn garis">‹ Kembali ke Halaman Depan</a></header>
-  <h1 style="font-size:22px">Warga Meninggal</h1>
-  <p style="color:var(--warna-teks-redup);margin:4px 0 16px">Catat warga yang meninggal dan lihat daftarnya.</p>
+  <h1>Warga Meninggal</h1>
+  <p style="color:var(--warna-teks-redup);margin:4px 0 18px">Catat warga yang meninggal dan lihat daftarnya.</p>
 
-  <section class="kartu" style="margin-bottom:14px">
+  <section class="kartu" style="margin-bottom:16px">
     <h3>Catat Warga Meninggal</h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
       <input id="namaCari" type="text" placeholder="Ketik nama warga..." style="flex:1;min-width:200px">
-      <input id="tglMeninggal" type="date" title="Tanggal meninggal">
+      <input id="tglMeninggal" type="date" title="Tanggal meninggal" style="width:auto;min-width:170px">
       <button id="btnCari" type="button" class="btn">Cari</button>
     </div>
-    <div id="hasilCari"></div>
+    <div id="hasilCari" class="daftar"></div>
   </section>
 
   <section class="kartu">
-    <h3>Daftar Warga Meninggal <span id="jumlah" style="font-weight:normal"></span></h3>
-    <input id="filter" type="text" placeholder="Cari di daftar (nama atau NIK)..." style="width:60%;margin:10px 0">
+    <h3>Daftar Warga Meninggal <span id="jumlah" style="font-weight:500;color:var(--warna-teks-redup)"></span></h3>
+    <input id="filter" type="text" placeholder="Cari di daftar (nama atau NIK)..." style="max-width:460px;margin:10px 0 14px">
     <div id="daftar"><p class="redup">Memuat data...</p></div>
   </section>
 </main>
 
+<script src="js/glass.js"></script>
 <script>
 const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,7 +61,6 @@ const api = async (url, body) => {
   return d;
 };
 
-// tanggal hari ini (waktu lokal)
 const hariIni = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 document.getElementById('tglMeninggal').value = hariIni();
 
@@ -72,9 +73,9 @@ async function muatDaftar() {
     const rows = await api('/api/kematian?q=' + encodeURIComponent(q));
     document.getElementById('jumlah').textContent = '(' + rows.length + ')';
     box.innerHTML = rows.length
-      ? '<div class="tabel-wrap"><table><tr><th>Tanggal</th><th>Nama</th><th>NIK</th><th>JK</th><th>Tgl Lahir</th><th>Desa</th><th>Dusun</th><th>RT/RW</th></tr>' +
-        rows.map(x => `<tr><td>${esc(x.tanggal)}</td><td>${esc(x.nama)}</td><td>${esc(x.nik)}</td><td>${esc(x.jk)}</td><td>${esc(x.tanggalLahir)}</td><td>${esc(x.desa)}</td><td>${esc(x.dusun)}</td><td>${esc(x.rt)}/${esc(x.rw)}</td></tr>`).join('') +
-        '</table></div>'
+      ? '<div class="tabel-wrap"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>NIK</th><th>JK</th><th>Tgl Lahir</th><th>Desa</th><th>Dusun</th><th>RT/RW</th></tr></thead><tbody>' +
+        rows.map(x => `<tr><td>${esc(x.tanggal)}</td><td><strong>${esc(x.nama)}</strong></td><td>${esc(x.nik)}</td><td>${esc(x.jk)}</td><td>${esc(x.tanggalLahir)}</td><td>${esc(x.desa)}</td><td>${esc(x.dusun)}</td><td>${esc(x.rt)}/${esc(x.rw)}</td></tr>`).join('') +
+        '</tbody></table></div>'
       : '<p class="redup">Belum ada warga meninggal yang tercatat.</p>';
   } catch (e) { box.innerHTML = '<p class="redup">' + esc(e.message) + '</p>'; }
 }
@@ -86,9 +87,9 @@ async function cariWarga() {
   try {
     cache = await api('/api/warga?status=aktif&q=' + encodeURIComponent(nama));
     box.innerHTML = cache.length
-      ? cache.map((w, i) => `<div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">
-          <span>${esc(w.nama)} · ${esc(w.dusun)}, RT ${esc(w.rt)}/RW ${esc(w.rw)}</span>
-          <button type="button" class="btn" data-i="${i}">Tandai Meninggal</button></div>`).join('')
+      ? cache.map((w, i) => `<div class="item" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span><strong>${esc(w.nama)}</strong> · ${esc(w.dusun)}, RT ${esc(w.rt)}/RW ${esc(w.rw)}</span>
+          <button type="button" class="btn merah" style="padding:7px 14px;font-size:12.5px" data-i="${i}">Tandai Meninggal</button></div>`).join('')
       : '<p class="redup">Warga aktif dengan nama tersebut tidak ditemukan.</p>';
   } catch (e) { box.innerHTML = '<p class="redup">' + esc(e.message) + '</p>'; }
 }
@@ -103,6 +104,7 @@ document.getElementById('hasilCari').addEventListener('click', async (e) => {
     await api('/api/kematian', { nik: w.nik, tanggal: tgl });
     document.getElementById('hasilCari').innerHTML = '<p class="redup">' + esc(w.nama) + ' sudah dicatat.</p>';
     document.getElementById('namaCari').value = '';
+    if (window.glassToast) glassToast(w.nama + ' berhasil dicatat meninggal.', 'ok');
     muatDaftar();
   } catch (err) { alert(err.message); }
 });

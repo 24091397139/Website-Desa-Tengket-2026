@@ -1,4 +1,5 @@
 // Backend SID Tenggket (Express + MySQL)
+require('./env');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -6,7 +7,12 @@ const mysql = require('mysql2/promise');
 const session = require('express-session');
 const { wajibLogin } = require('./auth');
 
-// ====== PENGATURAN DATABASE (default untuk XAMPP) ======
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+  console.error('GAGAL: SESSION_SECRET belum diatur atau terlalu pendek (min. 32 karakter) di file .env.');
+  process.exit(1);
+}
+
+// ====== PENGATURAN DATABASE (dibaca dari .env / environment server) ======
 const cfg = {
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
@@ -14,14 +20,28 @@ const cfg = {
   port: Number(process.env.DB_PORT || 3306)
 };
 const DB_NAME = process.env.DB_NAME || 'sid_Tenggket';
+const DB_AUTO_INIT = process.env.DB_AUTO_INIT !== 'false';
+const PORT = Number(process.env.PORT || 3000);
 
 const app = express();
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'same-origin');
+  next();
+});
 app.use(express.json());
 app.use(session({
-  secret: 'ganti-dengan-teks-acak-yang-panjang-12345',
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 8 * 60 * 60 * 1000 }
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 8 * 60 * 60 * 1000
+  }
 }));
 
 app.use('/api/auth', require('./auth')({ query: (...a) => pool.query(...a) }));
@@ -331,26 +351,30 @@ app.get('/api/peristiwa', ah(async (req, res) => {
   res.json(rows);
 }));
 
-// Buat database & tabel otomatis dari schema.sql, lalu jalankan server
+// Buat database & tabel otomatis bila DB_AUTO_INIT=true, lalu jalankan server
 (async () => {
   try {
-    const init = await mysql.createConnection({ ...cfg, multipleStatements: true });
-    await init.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8').replace(/sid_Tenggket/g, DB_NAME));
-    await init.end();
+    if (DB_AUTO_INIT) {
+      const init = await mysql.createConnection({ ...cfg, multipleStatements: true });
+      await init.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8').replace(/sid_Tenggket/gi, DB_NAME));
+      await init.end();
+    }
     pool = mysql.createPool({ ...cfg, database: DB_NAME, dateStrings: true, connectionLimit: 10 });
-  for (const [tbl, kol, tipe] of [
-    ['mutasi_pindah', 'alasan', 'VARCHAR(60)'],
-    ['mutasi_pindah', 'keterangan', 'VARCHAR(255)'],
-    ['penduduk', 'desa', 'VARCHAR(100) NULL'],
-    ['penduduk', 'diverifikasi_tahun', 'SMALLINT NULL']
-  ]) {
-  const [ada] = await pool.query(`SHOW COLUMNS FROM ${tbl} LIKE ?`, [kol]);
-  if (!ada.length) await pool.query(`ALTER TABLE ${tbl} ADD COLUMN ${kol} ${tipe}`);
-}
-    app.listen(3000, () => console.log('SID Tenggket berjalan di http://localhost:3000'));
+    if (DB_AUTO_INIT) {
+      for (const [tbl, kol, tipe] of [
+        ['mutasi_pindah', 'alasan', 'VARCHAR(60)'],
+        ['mutasi_pindah', 'keterangan', 'VARCHAR(255)'],
+        ['penduduk', 'desa', 'VARCHAR(100) NULL'],
+        ['penduduk', 'diverifikasi_tahun', 'SMALLINT NULL']
+      ]) {
+        const [ada] = await pool.query(`SHOW COLUMNS FROM ${tbl} LIKE ?`, [kol]);
+        if (!ada.length) await pool.query(`ALTER TABLE ${tbl} ADD COLUMN ${kol} ${tipe}`);
+      }
+    }
+    app.listen(PORT, () => console.log(`SID Tenggket berjalan di http://localhost:${PORT} (DB user: ${cfg.user}, auto-init: ${DB_AUTO_INIT})`));
   } catch (e) {
     console.error('\nGAGAL terhubung ke MySQL:', e.code || e.message);
-    console.error('Pastikan MySQL di XAMPP sudah di-Start, lalu cek pengaturan di bagian atas server.js\n');
+    console.error('Pastikan MySQL di XAMPP sudah di-Start, lalu cek pengaturan di file .env\n');
     process.exit(1);
   }
 })();

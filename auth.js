@@ -4,7 +4,12 @@ const bcrypt = require('bcryptjs');
 const MAKS_GAGAL = 5;
 const BLOKIR_MENIT = 10;
 const percobaan = new Map();
-const SANDI_BERSAMA = process.env.SANDI_BERSAMA || 'DesaTengket2026';
+
+const SANDI_BERSAMA = process.env.SANDI_BERSAMA;
+if (!SANDI_BERSAMA) {
+  console.error('GAGAL: SANDI_BERSAMA belum diatur di file .env atau environment server.');
+  process.exit(1);
+}
 const HASH_BERSAMA = bcrypt.hashSync(SANDI_BERSAMA, 10);
 
 function dibatasi(ip) {
@@ -26,31 +31,31 @@ module.exports = function (pool) {
   const router = express.Router();
   router.use(express.json());
 
-router.post('/login', (req, res) => {
-  const ip = req.ip;
-  if (dibatasi(ip)) {
-    return res.status(429).json({ pesan: `Terlalu banyak percobaan. Coba lagi dalam ${BLOKIR_MENIT} menit.` });
-  }
+  router.post('/login', (req, res) => {
+    const ip = req.ip;
+    if (dibatasi(ip)) {
+      return res.status(429).json({ pesan: `Terlalu banyak percobaan. Coba lagi dalam ${BLOKIR_MENIT} menit.` });
+    }
 
-  const nama = String(req.body.username || '').trim().slice(0, 60);
-  const password = String(req.body.password || '');
-  if (!nama || !password) {
-    return res.status(400).json({ pesan: 'Isi nama dan kata sandi.' });
-  }
+    const nama = String(req.body.username || '').trim().slice(0, 60);
+    const password = String(req.body.password || '');
+    if (!nama || !password) {
+      return res.status(400).json({ pesan: 'Isi nama dan kata sandi.' });
+    }
 
-  if (!bcrypt.compareSync(password, HASH_BERSAMA)) {
-    catatGagal(ip);
-    return res.status(401).json({ pesan: 'Kata sandi salah.' });
-  }
+    if (!bcrypt.compareSync(password, HASH_BERSAMA)) {
+      catatGagal(ip);
+      return res.status(401).json({ pesan: 'Kata sandi salah.' });
+    }
 
-  percobaan.delete(ip);
-  pool.query('INSERT INTO riwayat_login (nama, ip) VALUES (?, ?)', [nama, ip]).catch(console.error);
-  req.session.regenerate((err) => {
-    if (err) return res.status(500).json({ pesan: 'Gagal membuat sesi. Coba lagi.' });
-    req.session.user = { id: null, username: nama, nama: nama, peran: 'petugas' };
-    res.json({ pesan: 'Berhasil masuk', user: req.session.user });
+    percobaan.delete(ip);
+    pool.query('INSERT INTO riwayat_login (nama, ip) VALUES (?, ?)', [nama, ip]).catch(console.error);
+    req.session.regenerate((err) => {
+      if (err) return res.status(500).json({ pesan: 'Gagal membuat sesi. Coba lagi.' });
+      req.session.user = { id: null, username: nama, nama: nama, peran: 'petugas' };
+      res.json({ pesan: 'Berhasil masuk', user: req.session.user });
+    });
   });
-});
 
   router.post('/logout', (req, res) => {
     req.session.destroy(() => {
@@ -71,4 +76,18 @@ module.exports.wajibLogin = function (req, res, next) {
   if (req.session && req.session.user) return next();
   if (req.path.startsWith('/api/')) return res.status(401).json({ pesan: 'Silakan masuk dulu.' });
   res.redirect('/login.html');
+};
+
+// Pembatasan akses berdasarkan peran pengguna (RBAC)
+module.exports.wajibPeran = function (...peranDiizinkan) {
+  return function (req, res, next) {
+    if (!req.session || !req.session.user) {
+      if (req.path.startsWith('/api/')) return res.status(401).json({ pesan: 'Silakan masuk dulu.' });
+      return res.redirect('/login.html');
+    }
+    if (!peranDiizinkan.includes(req.session.user.peran)) {
+      return res.status(403).json({ pesan: 'Akses ditolak: peran akun tidak mencukupi.' });
+    }
+    next();
+  };
 };

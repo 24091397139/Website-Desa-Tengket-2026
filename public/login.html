@@ -4,116 +4,223 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk - Desa Tengket</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
   <style>
-    :root {
-      --hijau: #1f7a4d;
-      --hijau-tua: #165c39;
-      --hijau-muda: #e8f3ec;
-      --teks: #1c2b24;
-      --teks-redup: #5b6b63;
-      --garis: #d5ddd8;
-      --merah: #b42318;
-      --merah-muda: #fdecea;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      color: var(--teks);
-      background: var(--hijau-muda);
+    body.login-page {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .login-theme-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      color: var(--warna-teks);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      transition: transform 0.22s var(--ease-spring), background 0.2s;
+    }
+    .login-theme-btn:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
     }
     .kotak {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border: 1px solid var(--garis);
-      border-radius: 12px;
-      padding: 28px 24px;
+      max-width: 430px;
+      background: var(--glass-bg-kuat);
+      backdrop-filter: var(--glass-blur-kuat);
+      -webkit-backdrop-filter: var(--glass-blur-kuat);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 36px 30px 28px;
+      box-shadow: var(--glass-highlight), 0 24px 60px rgba(10, 35, 24, 0.14);
+    }
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .login-logo {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--warna-utama-terang), var(--warna-utama-gelap));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px var(--warna-utama-glow), inset 0 1px 0 rgba(255,255,255,0.45);
     }
     .lencana {
       display: inline-block;
-      font-size: 12px;
-      color: var(--hijau-tua);
-      background: var(--hijau-muda);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warna-utama-gelap);
+      background: var(--warna-utama-muda);
+      border: 1px solid rgba(24, 134, 83, 0.2);
       border-radius: 999px;
       padding: 4px 12px;
-      margin-bottom: 14px;
     }
-    h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
-    .sub { margin: 0 0 22px; font-size: 14px; color: var(--teks-redup); line-height: 1.5; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    [data-theme="dark"] .lencana { color: #7ef0b5; }
+    .kotak h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 6px;
+    }
+    .sub {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: var(--warna-teks-redup);
+      line-height: 1.5;
+    }
     .bidang { margin-bottom: 16px; }
-    input {
+    .bidang label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--warna-teks);
+      margin-bottom: 6px;
+    }
+    .bidang input {
       width: 100%;
-      height: 46px;
-      padding: 0 14px;
-      font-size: 16px;
+      height: 48px;
+      padding: 0 15px;
+      font-size: 15px;
       font-family: inherit;
-      color: var(--teks);
-      border: 1px solid var(--garis);
-      border-radius: 8px;
-      background: #fff;
+      color: var(--warna-teks);
+      border: 1px solid var(--input-border);
+      border-radius: 13px;
+      background: var(--input-bg);
+      transition: all 0.22s var(--ease-spring);
     }
-    input:focus { outline: 3px solid rgba(31,122,77,.25); border-color: var(--hijau); }
+    .bidang input:focus {
+      outline: none;
+      background: var(--input-bg-focus);
+      border-color: var(--warna-utama-terang);
+      box-shadow: 0 0 0 4px var(--warna-utama-muda);
+    }
     .sandi { position: relative; }
-    .sandi input { padding-right: 78px; }
+    .sandi input { padding-right: 88px; }
     .lihat {
-      position: absolute; right: 6px; top: 6px; height: 34px;
-      padding: 0 12px; border: 0; border-radius: 6px;
-      background: transparent; color: var(--hijau-tua);
-      font-size: 14px; font-family: inherit; cursor: pointer;
+      position: absolute;
+      right: 7px;
+      top: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--warna-utama-gelap);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .lihat:hover { background: var(--hijau-muda); }
+    [data-theme="dark"] .lihat { color: var(--warna-utama-terang); }
+    .lihat:hover {
+      background: var(--warna-utama-muda);
+      border-color: rgba(24, 134, 83, 0.18);
+    }
     .galat {
       display: none;
       margin-bottom: 16px;
-      padding: 10px 12px;
-      font-size: 14px;
-      color: var(--merah);
-      background: var(--merah-muda);
-      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--warna-bahaya);
+      background: var(--warna-bahaya-muda);
+      border: 1px solid rgba(201, 51, 43, 0.25);
+      border-radius: 12px;
+      animation: slideDown 0.28s var(--ease-spring);
     }
     .galat.tampil { display: block; }
     .masuk {
-      width: 100%; height: 48px; border: 0; border-radius: 8px;
-      background: var(--hijau); color: #fff;
-      font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 50px;
+      margin-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--warna-utama-terang), var(--warna-utama));
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 24px var(--warna-utama-glow), inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s, filter 0.2s;
     }
-    .masuk:hover { background: var(--hijau-tua); }
-    .masuk:disabled { background: #7aa890; cursor: wait; }
-    .kaki { margin: 18px 0 0; font-size: 13px; color: var(--teks-redup); text-align: center; }
+    .masuk:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px var(--warna-utama-glow), inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .masuk:active { transform: scale(0.98); }
+    .masuk:disabled { opacity: 0.68; cursor: wait; transform: none; }
+    .kaki {
+      margin: 20px 0 0;
+      font-size: 12.5px;
+      color: var(--warna-teks-redup);
+      text-align: center;
+    }
   </style>
 </head>
-<body>
+<body class="login-page">
+  <button type="button" class="login-theme-btn" data-glass-theme-btn></button>
+
   <main class="kotak">
-    <span class="lencana">Sistem Informasi Tengket </span>
+    <div class="login-header">
+      <div class="login-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </div>
+      <span class="lencana">Sistem Informasi Tengket</span>
+    </div>
     <h1>Masuk ke sistem desa</h1>
-    <p class="sub">Khusus perangkat desa. Gunakan kata sandi yang sudah di tentukan.</p>
+    <p class="sub">Khusus perangkat desa. Gunakan kata sandi yang sudah ditentukan.</p>
 
     <div id="galat" class="galat" role="alert"></div>
 
     <form id="form" novalidate>
       <div class="bidang">
         <label for="username">Nama pengguna</label>
-        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" required>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" placeholder="Masukkan nama Anda" required>
       </div>
       <div class="bidang">
         <label for="password">Kata sandi</label>
         <div class="sandi">
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
           <button type="button" class="lihat" id="lihat" aria-label="Tampilkan kata sandi">Lihat</button>
         </div>
       </div>
-      <button type="submit" class="masuk" id="tombol">Masuk</button>
+      <button type="submit" class="masuk" id="tombol">Masuk ke Dashboard</button>
     </form>
 
     <p class="kaki">Lupa kata sandi? Hubungi admin desa.</p>
   </main>
 
+  <script src="js/glass.js"></script>
   <script>
     const form = document.getElementById('form');
     const galat = document.getElementById('galat');
@@ -161,7 +268,7 @@
         tampilkanGalat('Tidak bisa terhubung ke server. Pastikan server menyala.');
       } finally {
         tombol.disabled = false;
-        tombol.textContent = 'Masuk';
+        tombol.textContent = 'Masuk ke Dashboard';
       }
     });
   </script>

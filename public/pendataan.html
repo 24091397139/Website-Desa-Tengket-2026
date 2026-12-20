@@ -1,56 +1,59 @@
 <!DOCTYPE html>
 <html lang="id">
-  <style>
-.pd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.pd-head h1{font-size:22px;margin:0}
-.pd-head p{margin:4px 0 0;color:var(--warna-teks-redup)}
-.pd-tahun{display:flex;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
-.pd-tahun button{border:0;background:transparent;font-size:20px;line-height:1;padding:8px 14px;cursor:pointer;color:#1f7a4d}
-.pd-tahun button:hover{background:#eef7f1}
-.pd-tahun span{min-width:70px;text-align:center;font-weight:700;font-size:16px}
-
-.pd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
-.pd-stat{background:#fff;border:1px solid #e5e7eb;border-left:4px solid var(--c,#1f7a4d);border-radius:12px;padding:14px 16px}
-.pd-stat small{display:block;color:var(--warna-teks-redup);font-size:12px}
-.pd-stat b{display:block;font-size:28px;line-height:1.2;margin-top:4px}
-.pd-stat em{font-style:normal;font-size:12px;color:var(--warna-teks-redup)}
-
-.pd-grid{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px;align-items:start}
-@media (max-width:1000px){.pd-grid{grid-template-columns:1fr}}
-
-.pd-bar{background:#e8ecef;border-radius:999px;height:10px;overflow:hidden}
-.pd-bar i{display:block;height:100%;border-radius:999px;transition:width .4s}
-.pd-desa{margin:14px 0}
-.pd-desa .baris{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
-.pd-desa .baris span:last-child{color:var(--warna-teks-redup)}
-.pd-total{padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid #eef0f2}
-.pd-total .besar{font-size:34px;font-weight:700}
-
-.pd-aksi{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.pd-aksi input[type=text]{flex:1;min-width:180px}
-.pd-aksi button:disabled{opacity:.5;cursor:not-allowed}
-.pd-pesan{min-height:20px;font-size:13px;margin:0 0 8px}
-.pd-pesan.ok{color:#1f7a4d}
-.pd-pesan.err{color:#b42318}
-
-.pd-tabel{max-height:520px;overflow:auto;border:1px solid #eef0f2;border-radius:10px}
-.pd-tabel table{width:100%;border-collapse:collapse;font-size:14px}
-.pd-tabel th{position:sticky;top:0;background:#f6f8f7;text-align:left;font-size:12px;
-  text-transform:uppercase;letter-spacing:.03em;color:var(--warna-teks-redup);padding:10px 12px;z-index:1}
-.pd-tabel td{padding:10px 12px;border-top:1px solid #f0f2f4;vertical-align:middle}
-.pd-tabel tr:hover td{background:#fafcfb}
-.pd-tabel td small{display:block;color:var(--warna-teks-redup);font-size:12px}
-.pd-chip{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.pd-chip.ok{background:#e6f4ec;color:#1f7a4d}
-.pd-chip.kurang{background:#fdf1dc;color:#9a6200}
-.pd-kosong{text-align:center;color:var(--warna-teks-redup);padding:28px 10px}
-</style>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SID Tengket</title>
+<title>Pendataan Tahunan - SID Tengket</title>
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.pd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pd-head h1{font-size:25px;font-weight:800;letter-spacing:-0.025em;margin:0}
+.pd-head p{margin:4px 0 0;color:var(--warna-teks-redup)}
+.pd-tahun{display:flex;align-items:center;background:var(--glass-bg-kuat);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:14px;overflow:hidden;box-shadow:var(--glass-highlight),var(--glass-shadow)}
+.pd-tahun button{border:0;background:transparent;font-size:22px;line-height:1;padding:10px 16px;cursor:pointer;color:var(--warna-utama);transition:background 0.2s,transform 0.2s}
+.pd-tahun button:hover{background:var(--warna-utama-muda)}
+.pd-tahun button:active{transform:scale(0.92)}
+.pd-tahun span{min-width:74px;text-align:center;font-weight:800;font-size:16px}
+
+.pd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;margin-bottom:16px}
+.pd-stat{position:relative;overflow:hidden;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-left:4px solid var(--c,var(--warna-utama-terang));border-radius:18px;padding:16px 18px;box-shadow:var(--glass-highlight),var(--glass-shadow);transition:transform 0.26s var(--ease-spring),box-shadow 0.26s var(--ease-spring),background 0.2s}
+.pd-stat:hover{transform:translateY(-4px);background:var(--glass-bg-hover);box-shadow:var(--glass-highlight),var(--glass-shadow-hover)}
+.pd-stat small{display:block;color:var(--warna-teks-redup);font-size:12px;font-weight:600}
+.pd-stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.18;margin-top:4px}
+.pd-stat em{font-style:normal;font-size:12px;color:var(--warna-teks-redup)}
+
+.pd-grid{display:grid;grid-template-columns:minmax(270px,1fr) 2fr;gap:16px;align-items:start}
+@media (max-width:1000px){.pd-grid{grid-template-columns:1fr}}
+
+.pd-bar{background:rgba(20,50,36,0.10);border-radius:999px;height:10px;overflow:hidden}
+[data-theme="dark"] .pd-bar{background:rgba(255,255,255,0.10)}
+.pd-bar i{display:block;height:100%;border-radius:999px;transition:width .7s var(--ease-spring)}
+.pd-desa{margin:14px 0}
+.pd-desa .baris{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px}
+.pd-desa .baris span:last-child{color:var(--warna-teks-redup)}
+.pd-total{padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--glass-border-subtle)}
+.pd-total .besar{font-size:36px;font-weight:800;letter-spacing:-0.03em}
+
+.pd-aksi{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.pd-aksi input[type=text]{flex:1;min-width:180px}
+.pd-pesan{min-height:20px;font-size:13px;font-weight:600;margin:0 0 8px}
+.pd-pesan.ok{color:var(--warna-utama)}
+.pd-pesan.err{color:var(--warna-bahaya)}
+
+.pd-tabel{max-height:520px;overflow:auto;border:1px solid var(--glass-border-subtle);border-radius:14px;background:var(--glass-bg-tipis)}
+.pd-tabel table{width:100%;border-collapse:collapse;font-size:14px}
+.pd-tabel th{position:sticky;top:0;background:var(--thead-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--warna-teks-redup);padding:11px 13px;z-index:1}
+.pd-tabel td{padding:11px 13px;border-top:1px solid var(--glass-border-subtle);vertical-align:middle;white-space:normal}
+.pd-tabel tr:hover td{background:var(--row-hover)}
+.pd-tabel td small{display:block;color:var(--warna-teks-redup);font-size:12px}
+.pd-tabel input[type=checkbox]{width:17px;height:17px;accent-color:var(--warna-utama);cursor:pointer}
+.pd-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pd-chip.ok{background:var(--warna-utama-muda);color:var(--warna-utama-gelap)}
+[data-theme="dark"] .pd-chip.ok{color:#7ef0b5}
+.pd-chip.kurang{background:var(--warna-emas-muda);color:var(--warna-emas)}
+.pd-kosong{text-align:center;color:var(--warna-teks-redup);padding:30px 12px}
+</style>
 </head>
 <body translate="no">
 <aside class="sidebar">
@@ -63,6 +66,7 @@
     <a href="pendataan.html" class="aktif">Pendataan Tahunan</a>
     <a href="pindah-keluar.html">Pindah Keluar</a>
     <a href="warga-meninggal.html">Warga Meninggal</a>
+    <a href="peristiwa.html">Arsip Peristiwa</a>
     <a href="rekap.html">Rekap &amp; Ekspor Data</a>
     <a href="panduan.html">Panduan</a>
   </nav>
@@ -93,7 +97,7 @@
     </section>
 
     <section class="kartu">
-      <h3 style="margin-top:0">Belum Diverifikasi <span id="jumlah" style="font-weight:normal"></span></h3>
+      <h3 style="margin-top:0">Belum Diverifikasi <span id="jumlah" style="font-weight:500;color:var(--warna-teks-redup)"></span></h3>
       <div class="pd-aksi">
         <input id="filter" type="text" placeholder="Cari nama, NIK, desa, atau dusun...">
         <button type="button" class="btn garis" id="semua">Centang semua</button>
@@ -101,13 +105,14 @@
       </div>
       <p id="pesan" class="pd-pesan"></p>
       <div id="belum" class="pd-tabel"></div>
-      <p style="margin:10px 0 0;font-size:13px">
-        <a href="data-warga.html">Perlu memperbaiki data? Ubah di Buku Induk →</a>
+      <p style="margin:12px 0 0;font-size:13px">
+        <a href="data-warga.html" style="color:var(--warna-utama);font-weight:600">Perlu memperbaiki data? Ubah di Buku Induk →</a>
       </p>
     </section>
   </div>
 </main>
 
+<script src="js/glass.js"></script>
 <script>
 const esc = (s) => String(s ?? '-').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -127,7 +132,7 @@ let tahun = TAHUN_INI;
 let data = null;
 const dipilih = new Set();
 
-const warna = (p) => p >= 100 ? '#1f7a4d' : p >= 50 ? '#2f7fb8' : '#d98a1f';
+const warna = (p) => p >= 100 ? '#188653' : p >= 50 ? '#2575b0' : '#d98a1f';
 const lengkap = (x) => x.desa && x.dusun && x.rt && x.rw;
 
 function pesan(teks, jenis) {
@@ -157,12 +162,12 @@ function gambar() {
 
   $('#stats').innerHTML = `
     <div class="pd-stat"><small>Warga aktif</small><b>${total}</b><em>orang</em></div>
-    <div class="pd-stat" style="--c:#1f7a4d"><small>Sudah diverifikasi ${tahun}</small><b>${selesai}</b><em>${pct}% dari total</em></div>
+    <div class="pd-stat" style="--c:#22a86b"><small>Sudah diverifikasi ${tahun}</small><b>${selesai}</b><em>${pct}% dari total</em></div>
     <div class="pd-stat" style="--c:#d98a1f"><small>Belum diverifikasi</small><b>${belum}</b><em>orang</em></div>
-    <div class="pd-stat" style="--c:#b42318"><small>Data belum lengkap</small><b>${data.belumLengkap}</b><em>desa/dusun/RT/RW/tempat lahir</em></div>`;
+    <div class="pd-stat" style="--c:#c9332b"><small>Data belum lengkap</small><b>${data.belumLengkap}</b><em>desa/dusun/RT/RW/tempat lahir</em></div>`;
 
   if (!total) {
-    $('#progres').innerHTML = '<p class="pd-kosong">Belum ada warga aktif.<br><a href="tambah-warga.html">Tambah warga baru</a></p>';
+    $('#progres').innerHTML = '<p class="pd-kosong">Belum ada warga aktif.<br><a href="tambah-warga.html" style="color:var(--warna-utama);font-weight:600">Tambah warga baru</a></p>';
   } else {
     $('#progres').innerHTML =
       `<div class="pd-total"><span class="besar">${pct}%</span> <span style="color:var(--warna-teks-redup)">selesai</span>
@@ -185,13 +190,13 @@ function gambarDaftar() {
   const rows = tersaring();
   $('#jumlah').textContent = '(' + data.belum.length + ')';
   $('#belum').innerHTML = rows.length
-    ? '<table><tr><th style="width:36px"></th><th>Warga</th><th>Alamat</th><th>Data</th></tr>' +
+    ? '<table><thead><tr><th style="width:40px"></th><th>Warga</th><th>Alamat</th><th>Data</th></tr></thead><tbody>' +
       rows.map(x => `<tr>
         <td><input type="checkbox" class="cek" value="${x.id}" ${dipilih.has(x.id) ? 'checked' : ''}></td>
         <td><b>${esc(x.nama)}</b><small>NIK ${esc(x.nik)}</small></td>
         <td>${esc(x.desa)}<small>Dusun ${esc(x.dusun)} · RT ${esc(x.rt)}/RW ${esc(x.rw)}</small></td>
         <td><span class="pd-chip ${lengkap(x) ? 'ok' : 'kurang'}">${lengkap(x) ? 'Lengkap' : 'Perlu dilengkapi'}</span></td>
-      </tr>`).join('') + '</table>'
+      </tr>`).join('') + '</tbody></table>'
     : '<p class="pd-kosong">' + (data.belum.length
         ? 'Tidak ada yang cocok dengan pencarian.'
         : 'Semua warga aktif sudah diverifikasi untuk tahun ' + tahun + '. 🎉') + '</p>';
@@ -225,6 +230,7 @@ $('#verif').addEventListener('click', async () => {
     const r = await api('/api/pendataan/verifikasi', { ids, tahun });
     await muat();
     pesan(r.jumlah + ' warga berhasil ditandai terverifikasi untuk tahun ' + tahun + '.', 'ok');
+    if (window.glassToast) glassToast(r.jumlah + ' warga diverifikasi.', 'ok');
   } catch (e) { pesan(e.message, 'err'); }
 });
 

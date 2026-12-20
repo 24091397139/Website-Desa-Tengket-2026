@@ -1,17 +1,126 @@
-/* ==== FILE TEMA: ubah nilai di bawah, seluruh tampilan ikut berubah ==== */
+/* ==== TEMA KACA (GLASSMORPHISM) SID TENGKET ==== */
 :root {
-  --warna-utama: #1f7a4d;        /* hijau tombol & aksen */
-  --warna-utama-gelap: #17603b;
-  --warna-utama-muda: #e6f4ec;   /* latar panel hijau muda */
-  --warna-bahaya: #c62828;       /* tombol lapor kematian */
-  --warna-abu: #5b6470;          /* tombol catat pindah */
-  --warna-latar: #f6f7f4;
-  --warna-kartu: #ffffff;
-  --warna-teks: #1d2420;
-  --warna-teks-redup: #6b7570;
-  --warna-garis: #dfe5e0;
-  --radius: 10px;
-  --lebar-sidebar: 200px;
-  --font: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  /* Palet Utama Emerald Botanical */
+  --warna-utama: #188653;
+  --warna-utama-terang: #22a86b;
+  --warna-utama-gelap: #11623c;
+  --warna-utama-muda: rgba(24, 134, 83, 0.12);
+  --warna-utama-glow: rgba(34, 168, 107, 0.32);
+
+  --warna-biru: #2575b0;
+  --warna-biru-muda: rgba(37, 117, 176, 0.13);
+  --warna-emas: #b87514;
+  --warna-emas-muda: rgba(184, 117, 20, 0.14);
+  --warna-bahaya: #c9332b;
+  --warna-bahaya-muda: rgba(201, 51, 43, 0.12);
+  --warna-abu: #4b5563;
+  --warna-abu-muda: rgba(75, 85, 99, 0.12);
+
+  /* Teks & Latar */
+  --warna-latar: #eaf3ef;
+  --warna-latar-mesh:
+    radial-gradient(at 8% 12%, rgba(34, 168, 107, 0.24) 0px, transparent 48%),
+    radial-gradient(at 88% 10%, rgba(56, 189, 248, 0.22) 0px, transparent 46%),
+    radial-gradient(at 82% 84%, rgba(245, 196, 81, 0.20) 0px, transparent 48%),
+    radial-gradient(at 18% 88%, rgba(45, 212, 191, 0.22) 0px, transparent 50%),
+    linear-gradient(135deg, #f2f8f5 0%, #e5f1ef 50%, #eef4f6 100%);
+
+  --warna-teks: #14221b;
+  --warna-teks-redup: #4c6157;
+  --warna-garis: rgba(20, 50, 36, 0.11);
+
+  /* Permukaan Kaca (Glass Tokens) */
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-kuat: rgba(255, 255, 255, 0.72);
+  --glass-bg-tipis: rgba(255, 255, 255, 0.38);
+  --glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-subtle: rgba(20, 50, 36, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(20, 50, 36, 0.04);
+  --glass-blur: blur(22px) saturate(165%);
+  --glass-blur-kuat: blur(30px) saturate(185%);
+  --glass-shadow: 0 10px 32px rgba(15, 45, 32, 0.08), 0 2px 6px rgba(15, 45, 32, 0.04);
+  --glass-shadow-hover: 0 18px 44px rgba(15, 45, 32, 0.13), 0 4px 12px rgba(15, 45, 32, 0.06);
+  --glass-spotlight: rgba(255, 255, 255, 0.55);
+
+  /* Input */
+  --input-bg: rgba(255, 255, 255, 0.66);
+  --input-bg-focus: rgba(255, 255, 255, 0.92);
+  --input-border: rgba(20, 50, 36, 0.14);
+
+  /* Table */
+  --thead-bg: rgba(255, 255, 255, 0.76);
+  --row-hover: rgba(24, 134, 83, 0.06);
+
+  /* Orb Latar */
+  --orb-1: rgba(34, 168, 107, 0.34);
+  --orb-2: rgba(45, 212, 191, 0.30);
+  --orb-3: rgba(56, 189, 248, 0.28);
+  --orb-4: rgba(245, 196, 81, 0.26);
+
+  /* Dimensi & Tipografi */
+  --warna-kartu: var(--glass-bg);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 9px;
+  --lebar-sidebar: 248px;
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --ukuran-dasar: 14px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==== MODE KACA GELAP (DARK GLASS) ==== */
+[data-theme="dark"] {
+  --warna-utama: #28b473;
+  --warna-utama-terang: #38d38a;
+  --warna-utama-gelap: #1f935d;
+  --warna-utama-muda: rgba(40, 180, 115, 0.18);
+  --warna-utama-glow: rgba(40, 180, 115, 0.38);
+
+  --warna-biru: #4ca3e3;
+  --warna-biru-muda: rgba(76, 163, 227, 0.18);
+  --warna-emas: #f0b048;
+  --warna-emas-muda: rgba(240, 176, 72, 0.18);
+  --warna-bahaya: #ef5b52;
+  --warna-bahaya-muda: rgba(239, 91, 82, 0.18);
+  --warna-abu: #94a3b8;
+  --warna-abu-muda: rgba(148, 163, 184, 0.16);
+
+  --warna-latar: #0a1411;
+  --warna-latar-mesh:
+    radial-gradient(at 10% 10%, rgba(24, 134, 83, 0.30) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(14, 116, 144, 0.28) 0px, transparent 48%),
+    radial-gradient(at 80% 85%, rgba(180, 120, 20, 0.18) 0px, transparent 48%),
+    radial-gradient(at 18% 85%, rgba(16, 185, 129, 0.22) 0px, transparent 50%),
+    linear-gradient(145deg, #07100d 0%, #0b1815 50%, #091318 100%);
+
+  --warna-teks: #eaf5ef;
+  --warna-teks-redup: #9eb8ac;
+  --warna-garis: rgba(255, 255, 255, 0.10);
+
+  --glass-bg: rgba(18, 34, 28, 0.54);
+  --glass-bg-kuat: rgba(18, 34, 28, 0.72);
+  --glass-bg-tipis: rgba(255, 255, 255, 0.06);
+  --glass-bg-hover: rgba(26, 48, 39, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --glass-shadow-hover: 0 22px 52px rgba(0, 0, 0, 0.48), 0 6px 16px rgba(0, 0, 0, 0.28);
+  --glass-spotlight: rgba(255, 255, 255, 0.12);
+
+  --input-bg: rgba(8, 20, 16, 0.56);
+  --input-bg-focus: rgba(12, 28, 22, 0.82);
+  --input-border: rgba(255, 255, 255, 0.14);
+
+  --thead-bg: rgba(14, 28, 23, 0.86);
+  --row-hover: rgba(40, 180, 115, 0.10);
+
+  --orb-1: rgba(24, 160, 98, 0.34);
+  --orb-2: rgba(20, 184, 166, 0.28);
+  --orb-3: rgba(14, 165, 233, 0.24);
+  --orb-4: rgba(217, 148, 30, 0.20);
+
+  --warna-kartu: var(--glass-bg);
 }
