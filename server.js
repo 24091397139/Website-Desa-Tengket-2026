@@ -13,17 +13,20 @@ if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
 }
 
 // ====== PENGATURAN DATABASE (dibaca dari .env / environment server) ======
+const DB_SSL = process.env.DB_SSL === 'true';
 const cfg = {
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASS || '',
-  port: Number(process.env.DB_PORT || 3306)
+  port: Number(process.env.DB_PORT || 3306),
+  ...(DB_SSL ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {})
 };
 const DB_NAME = process.env.DB_NAME || 'sid_Tenggket';
 const DB_AUTO_INIT = process.env.DB_AUTO_INIT !== 'false';
 const PORT = Number(process.env.PORT || 3000);
 
 const app = express();
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -32,6 +35,7 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json());
+app.get('/healthz', (req, res) => res.json({ status: 'ok' }));
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
@@ -371,10 +375,10 @@ app.get('/api/peristiwa', ah(async (req, res) => {
         if (!ada.length) await pool.query(`ALTER TABLE ${tbl} ADD COLUMN ${kol} ${tipe}`);
       }
     }
-    app.listen(PORT, () => console.log(`SID Tenggket berjalan di http://localhost:${PORT} (DB user: ${cfg.user}, auto-init: ${DB_AUTO_INIT})`));
+    app.listen(PORT, '0.0.0.0', () => console.log(`SID Tenggket berjalan di port ${PORT} (DB user: ${cfg.user}, SSL: ${DB_SSL}, auto-init: ${DB_AUTO_INIT})`));
   } catch (e) {
     console.error('\nGAGAL terhubung ke MySQL:', e.code || e.message);
-    console.error('Pastikan MySQL di XAMPP sudah di-Start, lalu cek pengaturan di file .env\n');
+    console.error('Pastikan MySQL aktif dan cek pengaturan DB_* di file .env / Environment Variables\n');
     process.exit(1);
   }
 })();
